@@ -43,11 +43,18 @@ button{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
 .envoltura{max-width:var(--ancho);margin:0 auto;padding:0 22px;position:relative;z-index:2}
 
-/* Flores */
-.flor{position:absolute;pointer-events:none;z-index:1;height:auto;transform-origin:50% 100%;animation:brisa 9s ease-in-out infinite alternate}
+/* Flores: el tallo nace en el borde de la página y la flor cae hacia dentro */
+.flor{
+  --largo:clamp(90px,24vw,240px);--giro:118deg;
+  position:absolute;z-index:1;pointer-events:none;height:auto;
+  width:calc(var(--largo) / var(--ar));top:calc(var(--y) - var(--largo));
+  transform-origin:calc(var(--e) * 100%) 100%;
+  animation:brisa 9s ease-in-out infinite alternate;
+}
+.flor.izq{left:calc(var(--largo) / var(--ar) * var(--e) * -1);transform:rotate(var(--giro))}
+.flor.der{right:calc(var(--largo) / var(--ar) * (1 - var(--e)) * -1);transform:rotate(calc(var(--giro) * -1))}
 .flor.lenta{animation-duration:13s;animation-delay:-4s}
-.flor.al-frente{z-index:3}
-@keyframes brisa{from{rotate:-1.6deg}to{rotate:1.6deg}}
+@keyframes brisa{from{rotate:-2deg}to{rotate:2deg}}
 
 /* Ondas entre secciones */
 .ola{display:block;width:100%;height:clamp(34px,7vw,70px);margin-top:-1px}
@@ -122,8 +129,6 @@ a.boton:hover{background:var(--malva)}
 .detalle h3{font-size:clamp(1.05rem,4.6vw,1.35rem);line-height:1.2;margin:6px 0}
 .detalle p{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(.9rem,3.8vw,1.02rem);line-height:1.3;color:var(--tinta-suave)}
 @media (max-width:520px){.detalles{grid-template-columns:1fr;gap:14px;max-width:330px;margin-left:auto;margin-right:auto}.detalle:nth-child(2){transform:none}.detalle{padding:22px 24px 20px}}
-#detalles .tulipan{width:clamp(70px,15vw,120px);left:-1%;bottom:4%}
-#detalles .hoja{width:clamp(120px,26vw,220px);right:-6%;top:16%;transform:scaleX(-1)}
 
 /* Programa: enredadera ondulada */
 .enredadera{position:relative;max-width:620px;margin:10px auto 0}
@@ -141,8 +146,6 @@ a.boton:hover{background:var(--malva)}
 .dia-linea time span{display:block;font-family:var(--texto);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--malva);margin-top:5px}
 .dia-linea h3{font-family:var(--texto);font-weight:400;font-size:clamp(.78rem,3.2vw,.95rem);line-height:1.3;margin-top:6px;color:var(--tinta-suave)}
 @media (max-width:380px){.circulo{width:50px;height:50px}.circulo svg{width:24px;height:24px}}
-#programa .bayas{width:clamp(90px,20vw,160px);right:2%;top:-30px}
-#programa .campanas{width:clamp(70px,14vw,120px);left:2%;top:-24px;transform:scaleX(-1)}
 
 /* Historia: fotos con formas orgánicas */
 .galeria{columns:2;column-gap:14px;margin:0 0 30px}
@@ -154,15 +157,12 @@ a.boton:hover{background:var(--malva)}
 .galeria button:nth-child(4n+4){border-radius:999px 999px 26px 26px;rotate:-1.2deg}
 .galeria img{width:100%;height:auto;transition:transform .6s ease}
 .galeria button:hover img{transform:scale(1.04)}
-#historia .orquidea{width:clamp(80px,16vw,130px);right:-2%;bottom:3%}
 .visor{position:fixed;inset:0;z-index:40;background:rgba(40,38,22,.93);display:flex;align-items:center;justify-content:center;padding:56px 14px 20px}
 .visor[hidden]{display:none}
 .visor img{max-width:100%;max-height:100%;border-radius:10px}
 .visor button{position:absolute;top:10px;right:12px;background:none;border:1px solid rgba(248,245,236,.5);color:var(--papel);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
 
 /* Vestimenta */
-#vestimenta .malva{width:clamp(60px,13vw,110px);left:1%;bottom:-6%}
-#vestimenta .hoja-grande{width:clamp(130px,30vw,240px);right:-8%;bottom:-10%;transform:scaleX(-1)}
 
 /* Lista de deseos */
 .ruta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:0 auto 34px;max-width:520px;font-family:var(--display);font-style:italic;font-size:1.1rem;color:var(--tinta-suave)}
@@ -188,9 +188,6 @@ a.boton:hover{background:var(--malva)}
 .foto-deseo.polaroid figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--display);font-style:italic;color:var(--tinta-suave)}
 .foto-deseo.piedra{aspect-ratio:1;border-radius:var(--piedra-2);overflow:hidden;align-self:center}
 @media (min-width:640px){.foto-deseo.polaroid{grid-column:span 1;grid-row:span 2;rotate:2deg}.foto-deseo.polaroid img{aspect-ratio:3/4}}
-#deseos .orquidea{width:clamp(70px,15vw,130px);right:-2%;top:-70px}
-#deseos .campanas{width:clamp(80px,16vw,130px);left:-2%;top:30%}
-#deseos .hoja{width:clamp(110px,24vw,200px);left:-8%;bottom:2%}
 
 /* Preguntas */
 .preguntas{text-align:left;max-width:520px;margin:0 auto}
@@ -200,15 +197,12 @@ a.boton:hover{background:var(--malva)}
 .preguntas summary::after{content:"+";font-size:1.5rem;color:var(--malva);transition:transform .2s}
 .preguntas details[open] summary::after{transform:rotate(45deg)}
 .preguntas details p{margin:0 2px 18px;color:var(--tinta-suave)}
-#preguntas .bayas{width:clamp(70px,15vw,120px);right:-2%;top:-40px}
 
 /* Confirmar asistencia */
 .tarjeta-rsvp{position:relative;background:var(--bosque);color:var(--papel);padding:clamp(40px,9vw,60px) 26px;max-width:520px;margin:0 auto;border-radius:46% 54% 42% 58% / 12% 14% 26% 30%}
 .tarjeta-rsvp .etiqueta{color:#DAD5A8}
 .tarjeta-rsvp .sub{color:rgba(248,245,236,.82)}
 .tarjeta-rsvp .nota{color:var(--bosque);background:#F7DEDA}
-#asistencia .magnolia{width:clamp(130px,30vw,230px);right:-10%;top:-12%}
-#asistencia .tulipan{width:clamp(60px,12vw,100px);left:2%;bottom:-2%}
 
 /* Cierre */
 .cierre{padding-bottom:clamp(60px,12vw,96px)}
@@ -260,8 +254,8 @@ a.boton:hover{background:var(--malva)}
   <svg class="ola" style="--color-ola:var(--lino)" aria-hidden="true"><use href="#ola"/></svg>
 
   <section id="detalles" class="f-lino">
-    <img class="flor tulipan" src="flores/tulipan.webp" alt="" width="364" height="900">
-    <img class="flor hoja lenta" src="flores/hoja.webp" alt="" width="900" height="643">
+    <img class="flor izq" src="flores/tulipan-espejo.webp" alt="" style="--ar:2.47;--e:0.74;--y:90%">
+    <img class="flor der lenta" src="flores/hoja-espejo.webp" alt="" style="--ar:0.71;--e:0.05;--y:99%">
     <div class="envoltura">
       <p class="etiqueta">Con mucha alegría</p>
       <h2 class="titulo">Los <em>detalles</em></h2>
@@ -286,8 +280,8 @@ a.boton:hover{background:var(--malva)}
   <svg class="ola arriba" style="--color-ola:var(--lino)" aria-hidden="true"><use href="#ola"/></svg>
 
   <section id="programa">
-    <img class="flor bayas" src="flores/bayas.webp" alt="" width="814" height="900">
-    <img class="flor campanas lenta" src="flores/campanas.webp" alt="" width="774" height="900">
+    <img class="flor izq lenta" src="flores/campanas-espejo.webp" alt="" style="--ar:1.16;--e:0.93;--y:97%">
+    <img class="flor der" src="flores/bayas.webp" alt="" style="--ar:1.11;--e:0.05;--y:6%">
     <div class="envoltura">
       <p class="etiqueta">Sábado 04.09.2027</p>
       <h2 class="titulo">El <em>programa</em></h2>
@@ -306,7 +300,7 @@ a.boton:hover{background:var(--malva)}
   </section>
 
   <section id="historia">
-    <img class="flor orquidea" src="flores/orquidea.webp" alt="" width="564" height="900">
+    <img class="flor der" src="flores/orquidea.webp" alt="" style="--ar:1.6;--e:0.15;--y:52%">
     <div class="envoltura">
       <p class="etiqueta">Ana María y Daniel</p>
       <h2 class="titulo">Nuestra <em>historia</em></h2>
@@ -331,8 +325,8 @@ a.boton:hover{background:var(--malva)}
   <svg class="ola" style="--color-ola:var(--rosa)" aria-hidden="true"><use href="#ola"/></svg>
 
   <section id="vestimenta" class="f-rosa">
-    <img class="flor hoja-grande lenta" src="flores/hoja-grande.webp" alt="" width="900" height="812">
-    <img class="flor malva" src="flores/malva.webp" alt="" width="472" height="900">
+    <img class="flor izq" src="flores/malva-espejo.webp" alt="" style="--ar:1.91;--e:0.83;--y:10%">
+    <img class="flor der lenta" src="flores/hoja-grande-espejo.webp" alt="" style="--ar:0.9;--e:0.04;--y:98%">
     <div class="envoltura">
       <p class="etiqueta">Qué ponerse</p>
       <h2 class="titulo">Código de <em>vestimenta</em></h2>
@@ -343,9 +337,10 @@ a.boton:hover{background:var(--malva)}
   <svg class="ola" style="--color-ola:var(--lino);--fondo-ola:var(--rosa)" aria-hidden="true"><use href="#ola"/></svg>
 
   <section id="deseos" class="f-lino">
-    <img class="flor orquidea" src="flores/orquidea.webp" alt="" width="564" height="900">
-    <img class="flor campanas lenta" src="flores/campanas.webp" alt="" width="774" height="900">
-    <img class="flor hoja lenta" src="flores/hoja.webp" alt="" width="900" height="643">
+    <img class="flor der" src="flores/orquidea.webp" alt="" style="--ar:1.6;--e:0.15;--y:-1%">
+    <img class="flor izq lenta" src="flores/campanas-espejo.webp" alt="" style="--ar:1.16;--e:0.93;--y:34%">
+    <img class="flor izq" src="flores/hoja.webp" alt="" style="--ar:0.71;--e:0.95;--y:78%">
+    <img class="flor der lenta" src="flores/magnolia.webp" alt="" style="--ar:0.93;--e:0.03;--y:62%">
     <div class="envoltura">
       <p class="etiqueta">Regalos</p>
       <h2 class="titulo">Lista de <em>deseos</em></h2>
@@ -375,7 +370,7 @@ a.boton:hover{background:var(--malva)}
   <svg class="ola arriba" style="--color-ola:var(--lino)" aria-hidden="true"><use href="#ola"/></svg>
 
   <section id="preguntas">
-    <img class="flor bayas lenta" src="flores/bayas.webp" alt="" width="814" height="900">
+    <img class="flor der lenta" src="flores/bayas.webp" alt="" style="--ar:1.11;--e:0.05;--y:99%">
     <div class="envoltura">
       <p class="etiqueta">Antes de venir</p>
       <h2 class="titulo">Preguntas <em>frecuentes</em></h2>
@@ -391,10 +386,10 @@ a.boton:hover{background:var(--malva)}
   </section>
 
   <section id="asistencia">
+    <img class="flor izq" src="flores/tulipan-espejo.webp" alt="" style="--ar:2.47;--e:0.74;--y:8%">
+    <img class="flor der lenta" src="flores/magnolia.webp" alt="" style="--ar:0.93;--e:0.03;--y:100%">
     <div class="envoltura">
       <div class="tarjeta-rsvp">
-        <img class="flor magnolia lenta al-frente" src="flores/magnolia.webp" alt="" width="900" height="836">
-        <img class="flor tulipan al-frente" src="flores/tulipan.webp" alt="" width="364" height="900">
         <p class="etiqueta">Los esperamos</p>
         <h2 class="titulo">Confirmar <em style="color:#F7DEDA">asistencia</em></h2>
         <p class="sub">Les agradecemos avisarnos si nos acompañan, para preparar ese día con todo el cariño.</p>
