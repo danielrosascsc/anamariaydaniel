@@ -58,6 +58,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
 .flor.lenta{animation-duration:13s;animation-delay:-4s}
 .flor.frente{z-index:3}
 .portada .flor{--largo:clamp(120px,32vw,300px)}
+.portada .flor.bouquet{--y:76%;--largo:clamp(130px,38vw,220px);z-index:3}
 @keyframes brisa{from{rotate:-2deg}to{rotate:2deg}}
 
 /* Ondas entre secciones */
@@ -132,11 +133,8 @@ a.boton:hover{background:var(--malva)}
   .lugar-portada{grid-column:1;grid-row:4;align-self:start;font-size:1.2rem}
   .marco{grid-column:2;grid-row:1 / 5;width:min(560px,calc((100svh - var(--barra) - 60px) * .75));margin:0}
   .portada .flor{--largo:clamp(120px,17vw,250px)}
-  .portada .flor.izq{--largo:clamp(110px,12vw,190px)}
-  .portada .flor:nth-of-type(1){--y:104% !important}
+  .portada .flor.bouquet{--y:106%;--largo:min(48svh,26vw,420px)}
   .portada .flor:nth-of-type(2){--y:22% !important;--largo:clamp(160px,15vw,240px) !important}
-  .portada .flor:nth-of-type(3){--y:94% !important;--largo:clamp(150px,15vw,250px) !important}
-  .portada .flor:nth-of-type(4){--y:20% !important;--largo:clamp(140px,13vw,230px) !important;--giro:24deg !important}
 }
 
 /* Los detalles */
@@ -262,10 +260,8 @@ a.boton:hover{background:var(--malva)}
 
 <main>
   <section class="portada" id="inicio">
-    <img class="flor izq lenta frente" src="flores/hoja-grande-espejo.webp" alt="" style="--ar:0.9;--e:0.04;--y:40.0%;--giro:62deg">
+    <img class="flor izq lenta bouquet" src="flores/bouquet.webp" alt="" style="--ar:1.74;--e:0.57;--giro:45deg">
     <img class="flor der frente" src="flores/orquidea-espejo.webp" alt="" style="--ar:1.6;--e:0.85;--y:28.0%;--giro:30deg;--largo:clamp(92px,24vw,300px)">
-    <img class="flor izq frente" src="flores/tulipan.webp" alt="" style="--ar:2.47;--e:0.26;--y:70.0%;--giro:28deg">
-    <img class="flor izq lenta" src="flores/hoja-espejo.webp" alt="" style="--ar:0.71;--e:0.05;--y:15.0%;--giro:62deg;--largo:clamp(56px,15vw,200px)">
     <div class="envoltura">
       <h1 class="nombres"><span>Ana María</span><span><span class="y">&amp;</span> Daniel</span></h1>
       <div class="marco">
