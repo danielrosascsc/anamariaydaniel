@@ -29,7 +29,7 @@
   --display:"Cormorant Garamond","Cormorant","Times New Roman",serif;
   --texto:"EB Garamond","Garamond","Times New Roman",serif;
   --ancho:660px;
-  --barra:56px;
+  --barra:68px;
   --piedra-1:63% 37% 54% 46% / 55% 48% 52% 45%;
   --piedra-2:42% 58% 38% 62% / 52% 40% 60% 48%;
   --piedra-3:55% 45% 63% 37% / 40% 56% 44% 60%;
@@ -71,18 +71,18 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
   display:flex;align-items:center;justify-content:space-between;padding:0 18px;
   background:rgba(248,245,236,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
 }
-.monograma{font-family:var(--display);font-weight:500;font-size:1.45rem;letter-spacing:.06em;text-decoration:none}
+.monograma{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,6vw,2.3rem);line-height:1;letter-spacing:.06em;text-decoration:none}
 .monograma i{font-style:italic;font-weight:400;color:var(--oliva)}
 .menu-boton{
   display:flex;align-items:center;gap:10px;background:none;border:1px solid var(--linea);border-radius:999px;
-  padding:8px 16px 8px 14px;cursor:pointer;font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:11px 20px 11px 17px;cursor:pointer;font-weight:600;font-size:.92rem;letter-spacing:.2em;text-transform:uppercase;
 }
 .menu-boton:hover{border-color:var(--malva)}
-.menu-boton .rayas{display:grid;gap:4px;width:16px}
+.menu-boton .rayas{display:grid;gap:5px;width:20px}
 .menu-boton .rayas i{display:block;height:1.5px;background:var(--tinta);transition:transform .2s,opacity .2s}
-.menu-boton[aria-expanded="true"] .rayas i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.menu-boton[aria-expanded="true"] .rayas i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .menu-boton[aria-expanded="true"] .rayas i:nth-child(2){opacity:0}
-.menu-boton[aria-expanded="true"] .rayas i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.menu-boton[aria-expanded="true"] .rayas i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 .menu{
   position:absolute;right:12px;top:calc(var(--barra) - 4px);width:min(300px,calc(100vw - 24px));
   background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:8px;
@@ -111,16 +111,30 @@ a.boton:hover{background:var(--malva)}
 .boton.apagado{background:transparent;color:inherit;border:1px dashed currentColor;opacity:.85}
 
 /* Portada */
-.portada{padding:clamp(30px,8vw,60px) 0 8px}
-.nombres{font-family:var(--nombres);font-weight:400;font-size:clamp(3.5rem,16.5vw,7rem);line-height:1;letter-spacing:0;margin:10px 0 0;white-space:nowrap}
+/* Portada: nombres, foto, fecha y lugar caben en la primera pantalla */
+.portada{min-height:calc(100svh - var(--barra));display:flex;align-items:center;padding:6px 0 18px}
+.portada .envoltura{width:100%}
+.nombres{font-family:var(--nombres);font-weight:400;font-size:clamp(3.2rem,15vw,5.6rem);line-height:1.02;margin:0;white-space:nowrap}
 .nombres span{display:block}
-.nombres .y{font-size:.6em;color:var(--oliva);line-height:1}
-.marco{position:relative;width:min(78%,360px);margin:36px auto 0}
+.nombres .y{display:inline;font-size:.62em;color:var(--oliva)}
+.marco{position:relative;width:min(84vw,440px,calc((100svh - var(--barra) - 250px) * .75));margin:14px auto 0}
 .marco .foto{aspect-ratio:3/4;overflow:hidden;border-radius:48% 52% 46% 54% / 34% 36% 64% 66%;box-shadow:0 0 0 7px var(--papel),0 0 0 8px var(--linea)}
 .marco .foto img{width:100%;height:100%;object-fit:cover}
-.fecha-portada{display:flex;align-items:center;justify-content:center;gap:14px;margin:46px auto 0;font-family:var(--display);font-size:1.6rem;letter-spacing:.14em;font-variant-numeric:lining-nums}
+.fecha-portada{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0;font-family:var(--display);font-size:clamp(1.4rem,5.4vw,1.9rem);letter-spacing:.14em;font-variant-numeric:lining-nums}
 .fecha-portada::before,.fecha-portada::after{content:"";height:1px;width:40px;background:var(--oliva);opacity:.6}
-.lugar-portada{margin:6px 0 0;color:var(--tinta-suave);font-style:italic}
+.lugar-portada{margin:2px 0 0;color:var(--tinta-suave);font-style:italic}
+@media (min-width:900px){
+  .portada{padding:20px 0 28px}
+  .portada .envoltura{max-width:1160px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(40px,6vw,90px);align-items:center}
+  .nombres{grid-column:1;grid-row:2;font-size:clamp(5.5rem,8vw,8.5rem)}
+  .fecha-portada{grid-column:1;grid-row:3;margin-top:26px}
+  .lugar-portada{grid-column:1;grid-row:4;align-self:start;font-size:1.2rem}
+  .marco{grid-column:2;grid-row:1 / 5;width:min(560px,calc((100svh - var(--barra) - 60px) * .75));margin:0}
+  .portada .flor{--largo:clamp(120px,17vw,250px)}
+  .portada .flor.izq{--largo:clamp(110px,12vw,190px)}
+  .portada .flor:nth-of-type(1){--y:104% !important}
+  .portada .flor:nth-of-type(3){--y:90% !important}
+}
 
 /* Los detalles */
 .detalles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 34px}
@@ -250,8 +264,7 @@ a.boton:hover{background:var(--malva)}
     <img class="flor izq frente" src="flores/tulipan.webp" alt="" style="--ar:2.47;--e:0.26;--y:70.0%;--giro:28deg">
     <img class="flor der lenta frente" src="flores/hoja.webp" alt="" style="--ar:0.71;--e:0.95;--y:68.0%;--giro:62deg;--largo:clamp(84px,22vw,200px)">
     <div class="envoltura">
-      <p class="etiqueta">Nos casamos</p>
-      <h1 class="nombres"><span>Ana María</span><span class="y">&amp;</span><span>Daniel</span></h1>
+      <h1 class="nombres"><span>Ana María</span><span><span class="y">&amp;</span> Daniel</span></h1>
       <div class="marco">
         <div class="foto"><img src="portada.jpg" alt="Ana María y Daniel al atardecer en el desierto, junto a un dromedario" width="1100" height="1467"></div>
       </div>
