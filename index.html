@@ -57,7 +57,7 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
 .flor.der{right:calc(var(--largo) / var(--ar) * (1 - var(--e)) * -1);transform:rotate(calc(var(--giro) * -1))}
 .flor.lenta{animation-duration:13s;animation-delay:-4s}
 .flor.frente{z-index:3}
-.portada .flor{--largo:clamp(120px,32vw,300px);--giro:132deg}
+.portada .flor{--largo:clamp(120px,32vw,300px)}
 @keyframes brisa{from{rotate:-2deg}to{rotate:2deg}}
 
 /* Ondas entre secciones */
@@ -245,10 +245,10 @@ a.boton:hover{background:var(--malva)}
 
 <main>
   <section class="portada" id="inicio">
-    <img class="flor izq lenta" src="flores/hoja-grande.webp" alt="" style="--ar:0.9;--e:0.96;--y:38%">
-    <img class="flor der frente" src="flores/orquidea.webp" alt="" style="--ar:1.6;--e:0.15;--y:37%">
-    <img class="flor izq frente" src="flores/tulipan-espejo.webp" alt="" style="--ar:2.47;--e:0.74;--y:68%">
-    <img class="flor der lenta" src="flores/hoja-espejo.webp" alt="" style="--ar:0.71;--e:0.05;--y:72%">
+    <img class="flor izq lenta frente" src="flores/hoja-grande-espejo.webp" alt="" style="--ar:0.9;--e:0.04;--y:40.0%;--giro:62deg">
+    <img class="flor der frente" src="flores/orquidea-espejo.webp" alt="" style="--ar:1.6;--e:0.85;--y:40.0%;--giro:30deg">
+    <img class="flor izq frente" src="flores/tulipan.webp" alt="" style="--ar:2.47;--e:0.26;--y:70.0%;--giro:28deg">
+    <img class="flor der lenta frente" src="flores/hoja.webp" alt="" style="--ar:0.71;--e:0.95;--y:66.0%;--giro:62deg">
     <div class="envoltura">
       <p class="etiqueta">Nos casamos</p>
       <h1 class="nombres"><span>Ana María</span><span class="y">&amp;</span><span>Daniel</span></h1>
