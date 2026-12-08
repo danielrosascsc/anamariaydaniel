@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Sacramento";src:url("fonts/Sacramento-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 /* Plan: un jardín de acuarela. Las flores de Anita crecen desde los bordes y
    se cruzan entre secciones; las secciones se unen con ondas en vez de cortes
    rectos; fotos y tarjetas con formas irregulares, como piedras o pétalos.
@@ -24,6 +25,7 @@
   --malva:#AF6F76;
   --durazno:#E8955F;
   --linea:rgba(74,68,40,.2);
+  --nombres:"Sacramento","Snell Roundhand","Apple Chancery",cursive;
   --display:"Cormorant Garamond","Cormorant","Times New Roman",serif;
   --texto:"EB Garamond","Garamond","Times New Roman",serif;
   --ancho:660px;
@@ -108,9 +110,9 @@ a.boton:hover{background:var(--malva)}
 
 /* Portada */
 .portada{padding:clamp(30px,8vw,60px) 0 8px}
-.nombres{font-weight:500;font-size:clamp(3.3rem,15.5vw,6rem);line-height:.98;letter-spacing:-.01em;margin:6px 0 0}
+.nombres{font-family:var(--nombres);font-weight:400;font-size:clamp(3.5rem,16.5vw,7rem);line-height:1;letter-spacing:0;margin:10px 0 0;white-space:nowrap}
 .nombres span{display:block}
-.nombres .y{font-style:italic;font-weight:400;font-size:.8em;color:var(--oliva);line-height:1.05}
+.nombres .y{font-size:.6em;color:var(--oliva);line-height:1}
 .marco{position:relative;width:min(78%,360px);margin:36px auto 0}
 .marco .foto{aspect-ratio:3/4;overflow:hidden;border-radius:48% 52% 46% 54% / 34% 36% 64% 66%;box-shadow:0 0 0 7px var(--papel),0 0 0 8px var(--linea)}
 .marco .foto img{width:100%;height:100%;object-fit:cover}
@@ -207,7 +209,7 @@ a.boton:hover{background:var(--malva)}
 /* Cierre */
 .cierre{padding-bottom:clamp(60px,12vw,96px)}
 .cierre .gracias{font-family:var(--display);font-size:clamp(1.6rem,6.6vw,2.1rem);line-height:1.3;margin:0 auto;max-width:20ch}
-.cierre .firma{font-family:var(--display);font-style:italic;font-size:2.2rem;line-height:1.1;margin:16px 0 0}
+.cierre .firma{font-family:var(--nombres);font-size:clamp(2.3rem,10vw,3.4rem);line-height:1.1;margin:16px 0 0;white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -274,7 +276,7 @@ a.boton:hover{background:var(--malva)}
           <small>Ceremonia y recepción</small><h3>3:30 p.&nbsp;m.</h3><p>Iglesia del club</p>
         </div>
       </div>
-      <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Club+Campestre+El+Rancho+Bogot%C3%A1" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="boton" href="https://www.google.com/maps/place/Club+Campestre+El+Rancho/@4.7739031,-74.0469884,17z/data=!4m10!1m2!2m1!1sClub+Campestre+El+Rancho+Bogot%C3%A1!3m6!1s0x8e3f85ee67e30947:0x4029cac87f425c7d!8m2!3d4.7739038!4d-74.0445709!15sCiBDbHViIENhbXBlc3RyZSBFbCBSYW5jaG8gQm9nb3TDoVoiIiBjbHViIGNhbXBlc3RyZSBlbCByYW5jaG8gYm9nb3TDoZIBDGNvdW50cnlfY2x1YpoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VOa2RVNDNRbTEzUlJBQuABAPoBBAgAEEo!16s%2Fm%2F03ckkvp?entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Cómo llegar</a>
     </div>
   </section>
   <svg class="ola arriba" style="--color-ola:var(--lino)" aria-hidden="true"><use href="#ola"/></svg>
