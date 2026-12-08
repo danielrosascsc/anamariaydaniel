@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Sacramento";src:url("fonts/Sacramento-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Great Vibes";src:url("fonts/GreatVibes-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 /* Plan: un jardín de acuarela. Las flores de Anita crecen desde los bordes y
    se cruzan entre secciones; las secciones se unen con ondas en vez de cortes
    rectos; fotos y tarjetas con formas irregulares, como piedras o pétalos.
@@ -25,7 +25,7 @@
   --malva:#AF6F76;
   --durazno:#E8955F;
   --linea:rgba(74,68,40,.2);
-  --nombres:"Sacramento","Snell Roundhand","Apple Chancery",cursive;
+  --nombres:"Great Vibes","Snell Roundhand","Apple Chancery",cursive;
   --display:"Cormorant Garamond","Cormorant","Times New Roman",serif;
   --texto:"EB Garamond","Garamond","Times New Roman",serif;
   --ancho:660px;
@@ -56,6 +56,8 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
 .flor.izq{left:calc(var(--largo) / var(--ar) * var(--e) * -1);transform:rotate(var(--giro))}
 .flor.der{right:calc(var(--largo) / var(--ar) * (1 - var(--e)) * -1);transform:rotate(calc(var(--giro) * -1))}
 .flor.lenta{animation-duration:13s;animation-delay:-4s}
+.flor.frente{z-index:3}
+.portada .flor{--largo:clamp(120px,32vw,300px);--giro:132deg}
 @keyframes brisa{from{rotate:-2deg}to{rotate:2deg}}
 
 /* Ondas entre secciones */
@@ -243,6 +245,10 @@ a.boton:hover{background:var(--malva)}
 
 <main>
   <section class="portada" id="inicio">
+    <img class="flor izq lenta" src="flores/hoja-grande.webp" alt="" style="--ar:0.9;--e:0.96;--y:38%">
+    <img class="flor der frente" src="flores/orquidea.webp" alt="" style="--ar:1.6;--e:0.15;--y:37%">
+    <img class="flor izq frente" src="flores/tulipan-espejo.webp" alt="" style="--ar:2.47;--e:0.74;--y:68%">
+    <img class="flor der lenta" src="flores/hoja-espejo.webp" alt="" style="--ar:0.71;--e:0.05;--y:72%">
     <div class="envoltura">
       <p class="etiqueta">Nos casamos</p>
       <h1 class="nombres"><span>Ana María</span><span class="y">&amp;</span><span>Daniel</span></h1>
