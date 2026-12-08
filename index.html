@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Australian Mirages";src:url("fonts/AustralianMirages.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Manstein";src:url("fonts/Manstein.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 /* Plan: un jardín de acuarela. Las flores de Anita crecen desde los bordes y
    se cruzan entre secciones; las secciones se unen con ondas en vez de cortes
    rectos; fotos y tarjetas con formas irregulares, como piedras o pétalos.
@@ -25,7 +25,7 @@
   --malva:#AF6F76;
   --durazno:#E8955F;
   --linea:rgba(74,68,40,.2);
-  --nombres:"Australian Mirages","Snell Roundhand","Apple Chancery",cursive;
+  --nombres:"Manstein","Snell Roundhand","Apple Chancery",cursive;
   --display:"Cormorant Garamond","Cormorant","Times New Roman",serif;
   --texto:"EB Garamond","Garamond","Times New Roman",serif;
   --ancho:660px;
@@ -114,7 +114,7 @@ a.boton:hover{background:var(--malva)}
 /* Portada: nombres, foto, fecha y lugar caben en la primera pantalla */
 .portada{min-height:calc(100svh - var(--barra));display:flex;align-items:center;padding:6px 0 18px}
 .portada .envoltura{width:100%}
-.nombres{font-family:var(--nombres);font-weight:400;font-size:clamp(3.2rem,15vw,5.6rem);line-height:1.02;margin:0;white-space:nowrap}
+.nombres{font-family:var(--nombres);font-weight:400;font-size:clamp(2.5rem,11.6vw,4.4rem);line-height:1.02;margin:0;white-space:nowrap}
 .nombres span{display:block}
 .nombres .y{display:inline;font-size:.62em;color:var(--oliva)}
 .marco{position:relative;width:min(84vw,440px,calc((100svh - var(--barra) - 250px) * .75));margin:14px auto 0}
@@ -126,7 +126,7 @@ a.boton:hover{background:var(--malva)}
 @media (min-width:900px){
   .portada{padding:20px 0 28px}
   .portada .envoltura{max-width:1240px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(30px,4vw,70px);align-items:center;padding-left:clamp(200px,19vw,300px);padding-right:clamp(70px,8vw,140px)}
-  .nombres{grid-column:1;grid-row:2;font-size:clamp(5.5rem,8vw,8.5rem)}
+  .nombres{grid-column:1;grid-row:2;font-size:clamp(4rem,5.8vw,6.2rem)}
   .fecha-portada{grid-column:1;grid-row:3;margin-top:26px}
   .lugar-portada{grid-column:1;grid-row:4;align-self:start;font-size:1.2rem}
   .marco{grid-column:2;grid-row:1 / 5;width:min(560px,calc((100svh - var(--barra) - 60px) * .75));margin:0}
