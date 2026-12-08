@@ -8,53 +8,63 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* Plan: un jardín en bloques de color. Cada sección toma un tono de las flores
-   de la invitación (papel, oliva profundo, rosa, mantequilla, malva) y se
-   compone centrada, como una invitación impresa. Los nombres van en caligrafía;
-   los títulos en serif fina con versalitas espaciadas. Tema único (claro). */
+/* Plan: un jardín de acuarela. Las flores de Anita crecen desde los bordes y
+   se cruzan entre secciones; las secciones se unen con ondas en vez de cortes
+   rectos; fotos y tarjetas con formas irregulares, como piedras o pétalos.
+   Papel crema del bouquet, verdes oliva, rosa orquídea, malva y durazno. */
 :root{
   color-scheme: light;
-  --papel:#FAF9F5;
-  --crema:#F3EEE2;
-  --rosa:#F8E1DC;
-  --mantequilla:#FBF1D6;
-  --bosque:#56552F;
-  --tinta:#4D4629;
-  --tinta-suave:#7A7253;
-  --oliva:#8C8A56;
-  --malva:#B46F74;
-  --durazno:#E99560;
-  --linea:rgba(77,70,41,.22);
-  --caligrafia:"Cormorant Garamond","Times New Roman",serif;
+  --papel:#F8F5EC;
+  --lino:#F0EBD8;
+  --rosa:#F7DEDA;
+  --bosque:#5B5A33;
+  --tinta:#4A4428;
+  --tinta-suave:#776F50;
+  --oliva:#8F8C57;
+  --malva:#AF6F76;
+  --durazno:#E8955F;
+  --linea:rgba(74,68,40,.2);
   --display:"Cormorant Garamond","Cormorant","Times New Roman",serif;
   --texto:"EB Garamond","Garamond","Times New Roman",serif;
-  --ancho:640px;
+  --ancho:660px;
   --barra:56px;
+  --piedra-1:63% 37% 54% 46% / 55% 48% 52% 45%;
+  --piedra-2:42% 58% 38% 62% / 52% 40% 60% 48%;
+  --piedra-3:55% 45% 63% 37% / 40% 56% 44% 60%;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--papel);color:var(--tinta);
-  font-family:var(--texto);font-weight:400;font-size:18px;line-height:1.6;
-}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--texto);font-size:18px;line-height:1.6;overflow-x:hidden}
+@supports (overflow:clip){html,body,main{overflow-x:clip}}
 img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--malva);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
-.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
+.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 22px;position:relative;z-index:2}
 
-/* Barra y menú desplegable */
+/* Flores */
+.flor{position:absolute;pointer-events:none;z-index:1;height:auto;transform-origin:50% 100%;animation:brisa 9s ease-in-out infinite alternate}
+.flor.lenta{animation-duration:13s;animation-delay:-4s}
+.flor.al-frente{z-index:3}
+@keyframes brisa{from{rotate:-1.6deg}to{rotate:1.6deg}}
+
+/* Ondas entre secciones */
+.ola{display:block;width:100%;height:clamp(34px,7vw,70px);margin-top:-1px}
+.ola{fill:var(--color-ola);background:var(--fondo-ola,transparent)}
+.ola.arriba{transform:scaleY(-1);margin:0 0 -1px}
+
+/* Barra y menú */
 .barra{
   position:sticky;top:0;z-index:20;height:var(--barra);
   display:flex;align-items:center;justify-content:space-between;padding:0 18px;
-  background:rgba(250,249,245,.94);border-bottom:1px solid var(--linea);
+  background:rgba(248,245,236,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
 }
-.monograma{font-family:var(--display);font-weight:500;font-size:1.45rem;letter-spacing:.06em;line-height:1;text-decoration:none;color:var(--tinta)}
+.monograma{font-family:var(--display);font-weight:500;font-size:1.45rem;letter-spacing:.06em;text-decoration:none}
 .monograma i{font-style:italic;font-weight:400;color:var(--oliva)}
 .menu-boton{
   display:flex;align-items:center;gap:10px;background:none;border:1px solid var(--linea);border-radius:999px;
-  padding:8px 16px 8px 14px;cursor:pointer;font-weight:600;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  padding:8px 16px 8px 14px;cursor:pointer;font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;
 }
 .menu-boton:hover{border-color:var(--malva)}
 .menu-boton .rayas{display:grid;gap:4px;width:16px}
@@ -64,155 +74,155 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
 .menu-boton[aria-expanded="true"] .rayas i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 .menu{
   position:absolute;right:12px;top:calc(var(--barra) - 4px);width:min(300px,calc(100vw - 24px));
-  background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:8px;
-  box-shadow:0 18px 40px -18px rgba(77,70,41,.45);
-  max-height:calc(100vh - var(--barra) - 16px);overflow-y:auto;
+  background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:8px;
+  box-shadow:0 18px 40px -18px rgba(74,68,40,.45);max-height:calc(100vh - var(--barra) - 16px);overflow-y:auto;
 }
 .menu[hidden]{display:none}
-.menu a{
-  display:flex;align-items:baseline;gap:12px;padding:11px 14px;border-radius:9px;text-decoration:none;
-  font-family:var(--display);font-size:1.22rem;line-height:1.2;
-}
-.menu a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--punto,var(--oliva));flex:none;transform:translateY(-3px)}
-.menu a:hover,.menu a.activa{background:var(--crema)}
+.menu a{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border-radius:14px;text-decoration:none;font-family:var(--display);font-size:1.25rem;line-height:1.2}
+.menu a::before{content:"";width:7px;height:7px;border-radius:var(--piedra-1);background:var(--punto,var(--oliva));flex:none;transform:translateY(-3px)}
+.menu a:hover,.menu a.activa{background:var(--lino)}
 .menu a.activa{color:var(--malva)}
 
 /* Secciones */
-section{padding:clamp(56px,12vw,92px) 0;text-align:center;scroll-margin-top:var(--barra)}
-.etiqueta{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:var(--oliva);margin:0 0 12px}
-.titulo{font-size:clamp(1.6rem,6.6vw,2.1rem);font-weight:500;letter-spacing:.16em;text-transform:uppercase;line-height:1.2;margin-bottom:14px}
-.titulo em{font-style:normal;color:inherit}
-.sub{color:var(--tinta-suave);font-style:italic;margin:0 auto 34px;max-width:40ch}
-.ramita{display:block;margin:0 auto 18px;width:74px;height:18px;color:var(--oliva)}
-.f-crema{background:var(--crema)}
+section{position:relative;padding:clamp(48px,11vw,84px) 0;text-align:center;scroll-margin-top:var(--barra)}
+.f-lino{background:var(--lino)}
 .f-rosa{background:var(--rosa)}
-.f-mantequilla{background:var(--mantequilla)}
-.f-bosque{background:var(--bosque);color:var(--papel)}
-.f-bosque .etiqueta{color:#D9D3A6}
-.f-bosque .sub{color:rgba(250,249,245,.78)}
-.f-bosque .ramita{color:#D9D3A6}
-
-/* Portada */
-.portada{padding:clamp(44px,11vw,80px) 0 0;overflow:hidden}
-.nombres{font-family:var(--display);font-weight:500;font-size:clamp(3.2rem,15vw,5.6rem);line-height:1;letter-spacing:-.01em;color:var(--tinta);margin:10px 0 0}
-.nombres span{display:block}
-.nombres .y{font-style:italic;font-weight:400;font-size:.85em;color:var(--oliva);line-height:1}
-.fecha-portada{
-  display:flex;align-items:center;justify-content:center;gap:16px;margin:30px auto 0;
-  font-family:var(--display);font-size:1.5rem;letter-spacing:.14em;font-variant-numeric:tabular-nums lining-nums;
-}
-.fecha-portada::before,.fecha-portada::after{content:"";height:1px;width:44px;background:var(--linea)}
-.lugar-portada{margin:10px 0 0;color:var(--tinta-suave)}
-.flores{
-  display:flex;justify-content:center;margin-top:clamp(6px,3vw,24px);mix-blend-mode:multiply;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%);
-          mask-image:linear-gradient(to bottom,transparent 0,#000 18%);
-}
-.flores img{width:100%;max-width:720px;height:auto}
-.flores img.espejo{display:none;transform:scaleX(-1)}
-@media (min-width:900px){.flores img{width:50%}.flores img.espejo{display:block}}
-
-/* Los detalles: tres columnas con líneas finas, como una invitación impresa */
-.detalles{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 34px}
-.detalle{padding:4px 10px;display:flex;flex-direction:column;align-items:center}
-.detalle + .detalle{border-left:1px solid var(--linea)}
-.detalle svg{width:30px;height:30px;color:var(--oliva);margin-bottom:10px}
-.detalle small{font-size:.66rem;letter-spacing:.12em;line-height:1.35;text-transform:uppercase;font-weight:600;color:var(--oliva)}
-.detalle h3{font-size:clamp(1.05rem,4.6vw,1.35rem);line-height:1.2;margin:6px 0 6px}
-.detalle p{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(.9rem,3.8vw,1rem);line-height:1.3;color:var(--tinta-suave)}
-.adorno{display:flex;align-items:center;justify-content:center;gap:8px;margin:-4px 0 30px;color:var(--oliva)}
-.adorno::before,.adorno::after{content:"";height:1px;width:34px;background:currentColor;opacity:.6}
-.adorno i{width:5px;height:5px;border-radius:50%;background:currentColor}
+.etiqueta{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--oliva);margin:0 0 10px}
+.titulo{font-size:clamp(2.3rem,10vw,3.3rem);line-height:1.05;margin-bottom:12px}
+.titulo em{font-style:italic;font-weight:400;color:var(--malva)}
+.sub{color:var(--tinta-suave);font-style:italic;margin:0 auto 32px;max-width:38ch}
+.nota{display:inline-block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--malva);background:rgba(247,222,218,.8);padding:5px 14px;border-radius:999px}
 .boton{
-  display:inline-block;font-family:var(--texto);font-weight:600;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;
-  text-decoration:none;color:var(--papel);background:var(--bosque);padding:15px 28px;border-radius:999px;border:0;transition:background .2s;
+  display:inline-block;font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  color:var(--papel);background:var(--bosque);padding:15px 30px;border-radius:40px 34px 42px 30px / 34px 42px 30px 40px;border:0;transition:background .2s;
 }
 a.boton:hover{background:var(--malva)}
-.boton.apagado{background:transparent;color:inherit;border:1px dashed currentColor;opacity:.8}
+.boton.apagado{background:transparent;color:inherit;border:1px dashed currentColor;opacity:.85}
 
-/* Programa: línea horizontal con círculos */
-.dia-linea{list-style:none;margin:0 auto;padding:0;max-width:600px;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
-.dia-linea::before{content:"";position:absolute;top:28px;left:10%;right:10%;height:1px;background:var(--oliva);opacity:.45}
-.dia-linea li{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 2px}
-.dia-linea li:not(:last-child)::after{content:"";position:absolute;top:26px;right:-2.5px;width:5px;height:5px;border-radius:50%;background:var(--oliva)}
-.circulo{
-  width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;
-  background:var(--rosa);color:var(--bosque);box-shadow:0 0 0 5px var(--crema);
-}
+/* Portada */
+.portada{padding:clamp(30px,8vw,60px) 0 8px}
+.nombres{font-weight:500;font-size:clamp(3.3rem,15.5vw,6rem);line-height:.98;letter-spacing:-.01em;margin:6px 0 0}
+.nombres span{display:block}
+.nombres .y{font-style:italic;font-weight:400;font-size:.8em;color:var(--oliva);line-height:1.05}
+.marco{position:relative;width:min(78%,360px);margin:36px auto 0}
+.marco .foto{aspect-ratio:3/4;overflow:hidden;border-radius:48% 52% 46% 54% / 34% 36% 64% 66%;box-shadow:0 0 0 7px var(--papel),0 0 0 8px var(--linea)}
+.marco .foto img{width:100%;height:100%;object-fit:cover}
+.marco .orquidea{width:46%;left:-24%;top:-12%;z-index:3}
+.marco .magnolia{width:68%;right:-34%;bottom:-14%;z-index:3;transform-origin:30% 80%}
+.marco .hoja-grande{width:70%;left:-40%;bottom:-6%;z-index:0}
+.fecha-portada{display:flex;align-items:center;justify-content:center;gap:14px;margin:46px auto 0;font-family:var(--display);font-size:1.6rem;letter-spacing:.14em;font-variant-numeric:lining-nums}
+.fecha-portada::before,.fecha-portada::after{content:"";height:1px;width:40px;background:var(--oliva);opacity:.6}
+.lugar-portada{margin:6px 0 0;color:var(--tinta-suave);font-style:italic}
+.portada .campanas{width:clamp(80px,20vw,170px);right:-3%;top:-10px}
+
+/* Los detalles */
+.detalles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 34px}
+.detalle{padding:20px 8px 18px;background:var(--papel);display:flex;flex-direction:column;align-items:center}
+.detalle:nth-child(1){border-radius:var(--piedra-1)}
+.detalle:nth-child(2){border-radius:var(--piedra-2);transform:translateY(10px)}
+.detalle:nth-child(3){border-radius:var(--piedra-3)}
+.detalle svg{width:28px;height:28px;color:var(--oliva);margin-bottom:8px}
+.detalle small{font-size:.66rem;letter-spacing:.12em;line-height:1.35;text-transform:uppercase;font-weight:600;color:var(--oliva)}
+.detalle h3{font-size:clamp(1.05rem,4.6vw,1.35rem);line-height:1.2;margin:6px 0}
+.detalle p{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(.9rem,3.8vw,1.02rem);line-height:1.3;color:var(--tinta-suave)}
+@media (max-width:520px){.detalles{grid-template-columns:1fr;gap:14px;max-width:330px;margin-left:auto;margin-right:auto}.detalle:nth-child(2){transform:none}.detalle{padding:22px 24px 20px}}
+#detalles .tulipan{width:clamp(70px,15vw,120px);left:-1%;bottom:4%}
+#detalles .hoja{width:clamp(120px,26vw,220px);right:-6%;top:-6%;transform:scaleX(-1)}
+
+/* Programa: enredadera ondulada */
+.enredadera{position:relative;max-width:620px;margin:10px auto 0}
+.enredadera svg.tallo{position:absolute;left:0;right:0;top:18px;width:100%;height:60px;overflow:visible}
+.enredadera svg.tallo path{fill:none;stroke:var(--oliva);stroke-width:1.4;stroke-dasharray:2 6;stroke-linecap:round}
+.dia-linea{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.dia-linea li{display:flex;flex-direction:column;align-items:center;padding:0 2px}
+.dia-linea li:nth-child(even){margin-top:26px}
+.circulo{width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:var(--papel);color:var(--bosque);border-radius:var(--piedra-1)}
+.dia-linea li:nth-child(2) .circulo{border-radius:var(--piedra-2);background:var(--rosa)}
+.dia-linea li:nth-child(3) .circulo{border-radius:var(--piedra-3)}
+.dia-linea li:nth-child(4) .circulo{border-radius:var(--piedra-2);background:var(--rosa)}
 .circulo svg{width:28px;height:28px}
-.dia-linea time{display:block;margin-top:14px;font-family:var(--display);font-size:clamp(1.2rem,5vw,1.4rem);line-height:1;font-weight:500;font-variant-numeric:lining-nums}
-.dia-linea time span{display:block;font-family:var(--texto);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--malva);margin-top:5px}
-.dia-linea h3{font-family:var(--texto);font-weight:400;font-size:clamp(.72rem,3vw,.88rem);line-height:1.3;margin-top:6px;color:var(--tinta-suave)}
-@media (max-width:380px){.circulo{width:48px;height:48px}.circulo svg{width:24px;height:24px}.dia-linea::before{top:24px}.dia-linea li:not(:last-child)::after{top:22px}}
+.dia-linea time{display:block;margin-top:12px;font-family:var(--display);font-size:clamp(1.25rem,5.2vw,1.5rem);line-height:1;font-weight:500;font-variant-numeric:lining-nums}
+.dia-linea time span{display:block;font-family:var(--texto);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--malva);margin-top:5px}
+.dia-linea h3{font-family:var(--texto);font-weight:400;font-size:clamp(.78rem,3.2vw,.95rem);line-height:1.3;margin-top:6px;color:var(--tinta-suave)}
+@media (max-width:380px){.circulo{width:50px;height:50px}.circulo svg{width:24px;height:24px}}
+#programa .bayas{width:clamp(90px,20vw,160px);right:2%;top:-30px}
+#programa .campanas{width:clamp(70px,14vw,120px);left:2%;top:-24px;transform:scaleX(-1)}
 
-/* Foto principal */
-.foto-portada{
-  width:min(80%,340px);margin:28px auto 0;aspect-ratio:3/4;border-radius:999px 999px 10px 10px;overflow:hidden;
-  box-shadow:0 0 0 6px var(--papel),0 0 0 7px var(--linea);
-}
-.foto-portada img{width:100%;height:100%;object-fit:cover}
-
-/* Historia: galería */
-.galeria{columns:2;column-gap:10px;margin:0 0 30px}
+/* Historia: fotos con formas orgánicas */
+.galeria{columns:2;column-gap:14px;margin:0 0 30px}
 @media (min-width:560px){.galeria{columns:3}}
-.galeria button{display:block;width:100%;padding:0;margin:0 0 10px;border:0;background:var(--crema);border-radius:8px;overflow:hidden;cursor:zoom-in;break-inside:avoid}
-.galeria img{width:100%;height:auto;transition:transform .5s ease}
-.galeria button:hover img{transform:scale(1.03)}
+.galeria button{display:block;width:100%;padding:0;margin:0 0 14px;border:0;background:var(--lino);overflow:hidden;cursor:zoom-in;break-inside:avoid}
+.galeria button:nth-child(4n+1){border-radius:46% 54% 40% 60% / 30% 34% 66% 70%}
+.galeria button:nth-child(4n+2){border-radius:18px 46px 22px 40px;rotate:1.4deg}
+.galeria button:nth-child(4n+3){border-radius:38% 62% 56% 44% / 46% 40% 60% 54%}
+.galeria button:nth-child(4n+4){border-radius:999px 999px 26px 26px;rotate:-1.2deg}
+.galeria img{width:100%;height:auto;transition:transform .6s ease}
+.galeria button:hover img{transform:scale(1.04)}
+#historia .orquidea{width:clamp(80px,16vw,130px);right:-2%;bottom:3%}
 .visor{position:fixed;inset:0;z-index:40;background:rgba(40,38,22,.93);display:flex;align-items:center;justify-content:center;padding:56px 14px 20px}
 .visor[hidden]{display:none}
-.visor img{max-width:100%;max-height:100%;border-radius:6px}
-.visor button{position:absolute;top:10px;right:12px;background:none;border:1px solid rgba(250,249,245,.5);color:var(--papel);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
-.nota{
-  display:inline-block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;
-  color:var(--malva);background:rgba(246,207,202,.6);padding:4px 12px;border-radius:999px;
-}
-.f-bosque .nota{color:var(--bosque);background:#F6CFCA}
+.visor img{max-width:100%;max-height:100%;border-radius:10px}
+.visor button{position:absolute;top:10px;right:12px;background:none;border:1px solid rgba(248,245,236,.5);color:var(--papel);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
 
-/* Lista de deseos: luna de miel, tarjetas mezcladas con fotos */
-.ruta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:0 auto 34px;max-width:520px;
-  font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--tinta-suave)}
+/* Vestimenta */
+#vestimenta .malva{width:clamp(60px,13vw,110px);left:1%;bottom:-6%}
+#vestimenta .hoja-grande{width:clamp(130px,30vw,240px);right:-8%;bottom:-10%;transform:scaleX(-1)}
+
+/* Lista de deseos */
+.ruta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:0 auto 34px;max-width:520px;font-family:var(--display);font-style:italic;font-size:1.1rem;color:var(--tinta-suave)}
 .ruta b{font-style:normal;font-weight:500;color:var(--tinta)}
-.ruta i{width:16px;height:1px;background:var(--malva);display:inline-block}
-.deseos{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-flow:dense;gap:12px;text-align:left;max-width:760px;margin:0 auto 30px}
-@media (min-width:640px){.deseos{grid-template-columns:repeat(3,1fr);gap:16px}}
-.deseo{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;position:relative}
-.deseo .num{font-family:var(--display);font-size:.95rem;color:var(--malva);font-variant-numeric:lining-nums}
-.deseo .pais{position:absolute;top:14px;right:12px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--oliva)}
-.deseo h3{font-size:1.25rem;font-weight:500;line-height:1.15}
-.deseo p{margin:0;font-size:.9rem;line-height:1.4;color:var(--tinta-suave)}
-.deseo.destacado{background:var(--bosque);border-color:var(--bosque);color:var(--papel)}
-.deseo.destacado p{color:rgba(250,249,245,.78)}
-.deseo.destacado .num,.deseo.destacado .pais{color:#F6CFCA}
+.ruta i{width:18px;height:6px;display:inline-block;background:radial-gradient(circle,var(--malva) 1.2px,transparent 1.6px) 0 50%/6px 6px repeat-x}
+.deseos{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-flow:dense;gap:14px;text-align:left;max-width:760px;margin:0 auto 30px}
+@media (min-width:640px){.deseos{grid-template-columns:repeat(3,1fr);gap:18px}}
+.deseo{background:var(--papel);padding:20px 16px 18px;display:flex;flex-direction:column;gap:6px;position:relative;border-radius:28px 20px 32px 18px / 20px 30px 18px 28px}
+.deseo:nth-of-type(3n+2){border-radius:20px 34px 18px 30px / 30px 18px 32px 20px}
+.deseo:nth-of-type(3n){border-radius:32px 18px 26px 30px / 18px 28px 22px 34px}
+.deseo .num{font-family:var(--display);font-size:1rem;color:var(--malva);font-variant-numeric:lining-nums}
+.deseo .pais{position:absolute;top:18px;right:14px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--oliva)}
+.deseo h3{font-size:1.3rem;line-height:1.12}
+.deseo p{margin:0;font-size:.92rem;line-height:1.4;color:var(--tinta-suave)}
+.deseo.destacado{background:var(--bosque);color:var(--papel)}
+.deseo.destacado p{color:rgba(248,245,236,.8)}
+.deseo.destacado .num,.deseo.destacado .pais{color:#F7DEDA}
 .foto-deseo{margin:0;position:relative}
 .foto-deseo img{width:100%;height:100%;object-fit:cover;display:block}
-.foto-deseo.arco{grid-row:span 2;border-radius:999px 999px 14px 14px;overflow:hidden;box-shadow:0 0 0 5px var(--papel),0 0 0 6px var(--linea)}
-.foto-deseo.polaroid{grid-column:span 2;background:#fff;padding:10px 10px 34px;border-radius:3px;transform:rotate(-2.2deg);
-  box-shadow:0 14px 30px -16px rgba(77,70,41,.5);margin:8px 6px}
+.foto-deseo.arco{grid-row:span 2;border-radius:46% 54% 40% 60% / 30% 34% 66% 70%;overflow:hidden}
+.foto-deseo.polaroid{grid-column:span 2;background:#fff;padding:10px 10px 36px;border-radius:4px;rotate:-2.2deg;box-shadow:0 14px 30px -16px rgba(74,68,40,.5);margin:8px 6px}
 .foto-deseo.polaroid img{aspect-ratio:4/3;height:auto}
 .foto-deseo.polaroid figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--display);font-style:italic;color:var(--tinta-suave)}
-.foto-deseo.circulo-foto{aspect-ratio:1;border-radius:50%;overflow:hidden;align-self:center;box-shadow:0 0 0 5px var(--papel),0 0 0 6px var(--linea);transform:rotate(3deg)}
-@media (min-width:640px){.foto-deseo.polaroid{grid-column:span 1;grid-row:span 2;transform:rotate(2deg)}.foto-deseo.polaroid img{aspect-ratio:3/4}}
+.foto-deseo.piedra{aspect-ratio:1;border-radius:var(--piedra-2);overflow:hidden;align-self:center}
+@media (min-width:640px){.foto-deseo.polaroid{grid-column:span 1;grid-row:span 2;rotate:2deg}.foto-deseo.polaroid img{aspect-ratio:3/4}}
+#deseos .orquidea{width:clamp(70px,15vw,130px);right:-2%;top:-70px}
+#deseos .campanas{width:clamp(80px,16vw,130px);left:-2%;top:30%}
+#deseos .hoja{width:clamp(110px,24vw,200px);left:-8%;bottom:2%}
 
 /* Preguntas */
 .preguntas{text-align:left;max-width:520px;margin:0 auto}
 .preguntas details{border-bottom:1px solid var(--linea)}
-.preguntas summary{
-  cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;
-  font-family:var(--display);font-size:1.3rem;line-height:1.25;padding:16px 2px;
-}
+.preguntas summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;font-family:var(--display);font-size:1.35rem;line-height:1.25;padding:16px 2px}
 .preguntas summary::-webkit-details-marker{display:none}
-.preguntas summary::after{content:"+";font-family:var(--texto);font-weight:300;font-size:1.4rem;color:var(--malva);transition:transform .2s}
+.preguntas summary::after{content:"+";font-size:1.5rem;color:var(--malva);transition:transform .2s}
 .preguntas details[open] summary::after{transform:rotate(45deg)}
 .preguntas details p{margin:0 2px 18px;color:var(--tinta-suave)}
+#preguntas .bayas{width:clamp(70px,15vw,120px);right:-2%;top:-40px}
+
+/* Confirmar asistencia */
+.tarjeta-rsvp{position:relative;background:var(--bosque);color:var(--papel);padding:clamp(40px,9vw,60px) 26px;max-width:520px;margin:0 auto;border-radius:46% 54% 42% 58% / 12% 14% 26% 30%}
+.tarjeta-rsvp .etiqueta{color:#DAD5A8}
+.tarjeta-rsvp .sub{color:rgba(248,245,236,.82)}
+.tarjeta-rsvp .nota{color:var(--bosque);background:#F7DEDA}
+#asistencia .magnolia{width:clamp(130px,30vw,230px);right:-10%;top:-12%}
+#asistencia .tulipan{width:clamp(60px,12vw,100px);left:2%;bottom:-2%}
 
 /* Cierre */
 .cierre{padding-bottom:0;overflow:hidden}
-.cierre .gracias{font-family:var(--display);font-size:clamp(1.5rem,6.4vw,2rem);line-height:1.3;margin:0 auto;max-width:20ch}
-.cierre .firma{font-family:var(--display);font-style:italic;font-size:2.1rem;line-height:1.1;color:var(--tinta);margin:18px 0 0}
+.cierre .gracias{font-family:var(--display);font-size:clamp(1.6rem,6.6vw,2.1rem);line-height:1.3;margin:0 auto;max-width:20ch}
+.cierre .firma{font-family:var(--display);font-style:italic;font-size:2.2rem;line-height:1.1;margin:16px 0 0}
+.cierre .bouquet{position:relative;width:min(58%,300px);margin:22px auto -6px;animation:brisa 11s ease-in-out infinite alternate;transform-origin:50% 100%}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .rejilla .gran-dia path{animation:none}
+  .flor,.cierre .bouquet{animation:none}
   *{transition:none !important}
 }
 </style>
@@ -220,7 +230,7 @@ a.boton:hover{background:var(--malva)}
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="ramita" viewBox="0 0 74 18"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M2 9h70"/><path d="M26 9c2-5 6-6 9-6-1 4-4 6-9 6zM48 9c-2 5-6 6-9 6 1-4 4-6 9-6zM14 9c1-3 4-4 6-4-1 3-3 4-6 4zM60 9c-1 3-4 4-6 4 1-3 3-4 6-4z"/></g></symbol>
+  <symbol id="ola" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 34 C 180 70 340 6 560 26 S 900 74 1110 40 S 1340 8 1440 30 V80 H0 Z"/></symbol>
 </svg>
 
 <div class="barra">
@@ -242,25 +252,29 @@ a.boton:hover{background:var(--malva)}
 
 <main>
   <section class="portada" id="inicio">
+    <img class="flor campanas lenta" src="flores/campanas.webp" alt="" width="774" height="900">
     <div class="envoltura">
       <p class="etiqueta">Nos casamos</p>
       <h1 class="nombres"><span>Ana María</span><span class="y">&amp;</span><span>Daniel</span></h1>
-      <div class="foto-portada"><img src="portada.jpg" alt="Ana María y Daniel al atardecer en el desierto, junto a un dromedario" width="1100" height="1467"></div>
+      <div class="marco">
+        <img class="flor hoja-grande lenta" src="flores/hoja-grande.webp" alt="" width="900" height="812">
+        <div class="foto"><img src="portada.jpg" alt="Ana María y Daniel al atardecer en el desierto, junto a un dromedario" width="1100" height="1467"></div>
+        <img class="flor orquidea" src="flores/orquidea.webp" alt="" width="564" height="900">
+        <img class="flor magnolia lenta" src="flores/magnolia.webp" alt="" width="900" height="836">
+      </div>
       <p class="fecha-portada">04 · 09 · 2027</p>
       <p class="lugar-portada">Club Campestre El Rancho · Bogotá</p>
     </div>
-    <div class="flores" aria-hidden="true">
-      <img src="flores.jpg" alt="" width="1414" height="906">
-      <img class="espejo" src="flores.jpg" alt="" width="1414" height="906">
-    </div>
   </section>
+  <svg class="ola" style="--color-ola:var(--lino)" aria-hidden="true"><use href="#ola"/></svg>
 
-  <section id="detalles">
+  <section id="detalles" class="f-lino">
+    <img class="flor tulipan" src="flores/tulipan.webp" alt="" width="364" height="900">
+    <img class="flor hoja lenta" src="flores/hoja.webp" alt="" width="900" height="643">
     <div class="envoltura">
-      <svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg>
       <p class="etiqueta">Con mucha alegría</p>
-      <h2 class="titulo">Los detalles</h2>
-      <div class="adorno" aria-hidden="true"><i></i></div>
+      <h2 class="titulo">Los <em>detalles</em></h2>
+      <p class="sub">Todo ocurre en el mismo lugar.</p>
       <div class="detalles">
         <div class="detalle">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M16 29s9-9.2 9-16a9 9 0 0 0-18 0c0 6.8 9 16 9 16z"/><circle cx="16" cy="13" r="3.4"/></svg>
@@ -278,27 +292,31 @@ a.boton:hover{background:var(--malva)}
       <a class="boton" href="https://www.google.com/maps/search/?api=1&query=Club+Campestre+El+Rancho+Bogot%C3%A1" target="_blank" rel="noopener">Cómo llegar</a>
     </div>
   </section>
+  <svg class="ola arriba" style="--color-ola:var(--lino)" aria-hidden="true"><use href="#ola"/></svg>
 
-  <section id="programa" class="f-crema">
+  <section id="programa">
+    <img class="flor bayas" src="flores/bayas.webp" alt="" width="814" height="900">
+    <img class="flor campanas lenta" src="flores/campanas.webp" alt="" width="774" height="900">
     <div class="envoltura">
-      <svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg>
       <p class="etiqueta">Sábado 04.09.2027</p>
-      <h2 class="titulo">Programa</h2>
+      <h2 class="titulo">El <em>programa</em></h2>
       <p class="sub">Así será nuestro día.</p>
-      <div class="adorno" aria-hidden="true"><i></i></div>
-      <ol class="dia-linea">
-        <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="7"/><circle cx="20" cy="18" r="7"/><path d="M9.5 7.5 12 4l2.5 3.5L12 10z"/></svg></span><time>3:30<span>p.&nbsp;m.</span></time><h3>Ceremonia</h3></li>
-        <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h8l-1 8a3 3 0 0 1-6 0zM11 16v9M8 26h6M17 8h8l-1 7a3 3 0 0 1-6 0zM21 18v7M18 26h6"/></svg></span><time>5:00<span>p.&nbsp;m.</span></time><h3>Coctel</h3></li>
-        <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="3.4"/><path d="M5 6v8a2 2 0 0 0 2 2v10M5 6v6M9 6v8a2 2 0 0 1-2 2M27 26V6c-2 2-3 5-3 9h3"/></svg></span><time>6:30<span>p.&nbsp;m.</span></time><h3>Cena</h3></li>
-        <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 23V8l12-3v15"/><ellipse cx="9" cy="23" rx="3.2" ry="2.5"/><ellipse cx="21" cy="20" rx="3.2" ry="2.5"/><path d="M12 12l12-3"/></svg></span><time>7:30<span>p.&nbsp;m.</span></time><h3>Fiesta</h3></li>
-        <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 20a10 10 0 0 1-11-13 10 10 0 1 0 13 12 9 9 0 0 1-2 1z"/><path d="M23 6v4M21 8h4"/></svg></span><time>12:30<span>a.&nbsp;m.</span></time><h3>Fin de la celebración</h3></li>
-      </ol>
+      <div class="enredadera">
+        <svg class="tallo" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 14 C 90 14 90 40 150 40 S 210 14 300 14 S 390 40 450 40 S 510 14 570 14"/></svg>
+        <ol class="dia-linea">
+          <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="7"/><circle cx="20" cy="18" r="7"/><path d="M9.5 7.5 12 4l2.5 3.5L12 10z"/></svg></span><time>3:30<span>p.&nbsp;m.</span></time><h3>Ceremonia</h3></li>
+          <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h8l-1 8a3 3 0 0 1-6 0zM11 16v9M8 26h6M17 8h8l-1 7a3 3 0 0 1-6 0zM21 18v7M18 26h6"/></svg></span><time>5:00<span>p.&nbsp;m.</span></time><h3>Coctel</h3></li>
+          <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="7"/><circle cx="16" cy="16" r="3.4"/><path d="M5 6v8a2 2 0 0 0 2 2v10M5 6v6M9 6v8a2 2 0 0 1-2 2M27 26V6c-2 2-3 5-3 9h3"/></svg></span><time>6:30<span>p.&nbsp;m.</span></time><h3>Cena</h3></li>
+          <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 23V8l12-3v15"/><ellipse cx="9" cy="23" rx="3.2" ry="2.5"/><ellipse cx="21" cy="20" rx="3.2" ry="2.5"/><path d="M12 12l12-3"/></svg></span><time>7:30<span>p.&nbsp;m.</span></time><h3>Fiesta</h3></li>
+          <li><span class="circulo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 20a10 10 0 0 1-11-13 10 10 0 1 0 13 12 9 9 0 0 1-2 1z"/><path d="M23 6v4M21 8h4"/></svg></span><time>12:30<span>a.&nbsp;m.</span></time><h3>Fin de la celebración</h3></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section id="historia">
+    <img class="flor orquidea" src="flores/orquidea.webp" alt="" width="564" height="900">
     <div class="envoltura">
-      <svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg>
       <p class="etiqueta">Ana María y Daniel</p>
       <h2 class="titulo">Nuestra <em>historia</em></h2>
       <p class="sub">Cómo nos conocimos y todo lo que nos trajo hasta aquí.</p>
@@ -319,20 +337,25 @@ a.boton:hover{background:var(--malva)}
       <span class="nota">Texto de nuestra historia por agregar</span>
     </div>
   </section>
+  <svg class="ola" style="--color-ola:var(--rosa)" aria-hidden="true"><use href="#ola"/></svg>
 
-  <section id="vestimenta" class="f-mantequilla">
+  <section id="vestimenta" class="f-rosa">
+    <img class="flor hoja-grande lenta" src="flores/hoja-grande.webp" alt="" width="900" height="812">
+    <img class="flor malva" src="flores/malva.webp" alt="" width="472" height="900">
     <div class="envoltura">
-      <svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg>
       <p class="etiqueta">Qué ponerse</p>
       <h2 class="titulo">Código de <em>vestimenta</em></h2>
       <p class="sub">Una tarde campestre que termina en fiesta. Pronto compartiremos las indicaciones.</p>
       <span class="nota">Por definir</span>
     </div>
   </section>
+  <svg class="ola" style="--color-ola:var(--lino);--fondo-ola:var(--rosa)" aria-hidden="true"><use href="#ola"/></svg>
 
-  <section id="deseos" class="f-crema">
+  <section id="deseos" class="f-lino">
+    <img class="flor orquidea" src="flores/orquidea.webp" alt="" width="564" height="900">
+    <img class="flor campanas lenta" src="flores/campanas.webp" alt="" width="774" height="900">
+    <img class="flor hoja lenta" src="flores/hoja.webp" alt="" width="900" height="643">
     <div class="envoltura">
-      <svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg>
       <p class="etiqueta">Regalos</p>
       <h2 class="titulo">Lista de <em>deseos</em></h2>
       <p class="sub">Su presencia es nuestro mejor regalo. Si quieren tener un detalle con nosotros, pueden ayudarnos a vivir nuestra luna de miel en Tailandia y Filipinas.</p>
@@ -349,7 +372,7 @@ a.boton:hover{background:var(--malva)}
         <article class="deseo"><span class="num">07</span><span class="pais">Tailandia</span><h3>Islas de Krabi en long-tail</h3><p>Bahías turquesa y playas escondidas en barca tradicional.</p></article>
         <article class="deseo destacado"><span class="num">08</span><span class="pais">Filipinas</span><h3>Vuelo Tailandia – Filipinas</h3><p>De Bangkok a Palawan para la segunda parte del viaje.</p></article>
         <article class="deseo"><span class="num">09</span><span class="pais">Filipinas</span><h3>Island hopping en El Nido</h3><p>Lagunas, acantilados y playas de arena blanca.</p></article>
-        <figure class="foto-deseo circulo-foto" aria-hidden="true"><img src="foto-04.jpg" alt="" width="800" height="1067" loading="lazy"></figure>
+        <figure class="foto-deseo piedra" aria-hidden="true"><img src="foto-04.jpg" alt="" width="800" height="1067" loading="lazy"></figure>
         <article class="deseo"><span class="num">10</span><span class="pais">Filipinas</span><h3>Snorkel en Coron</h3><p>Arrecifes, lagos de agua cristalina y barcos hundidos.</p></article>
         <article class="deseo"><span class="num">11</span><span class="pais">Filipinas</span><h3>Cena frente al mar</h3><p>Una cena romántica al atardecer para celebrar.</p></article>
         <figure class="foto-deseo arco" aria-hidden="true"><img src="foto-11.jpg" alt="" width="800" height="1067" loading="lazy"></figure>
@@ -358,10 +381,11 @@ a.boton:hover{background:var(--malva)}
       <span class="nota">Datos para hacer su aporte, por definir</span>
     </div>
   </section>
+  <svg class="ola arriba" style="--color-ola:var(--lino)" aria-hidden="true"><use href="#ola"/></svg>
 
   <section id="preguntas">
+    <img class="flor bayas lenta" src="flores/bayas.webp" alt="" width="814" height="900">
     <div class="envoltura">
-      <svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg>
       <p class="etiqueta">Antes de venir</p>
       <h2 class="titulo">Preguntas <em>frecuentes</em></h2>
       <p class="sub">Estamos definiendo estos detalles. Toquen cada pregunta para ver la respuesta.</p>
@@ -375,14 +399,17 @@ a.boton:hover{background:var(--malva)}
     </div>
   </section>
 
-  <section id="asistencia" class="f-bosque">
+  <section id="asistencia">
     <div class="envoltura">
-      <svg class="ramita" aria-hidden="true"><use href="#ramita"/></svg>
-      <p class="etiqueta">Los esperamos</p>
-      <h2 class="titulo">Confirmar asistencia</h2>
-      <p class="sub">Les agradecemos avisarnos si nos acompañan, para preparar ese día con todo el cariño.</p>
-      <p style="margin:0 0 22px"><span class="nota">Fecha límite por confirmar</span></p>
-      <span class="boton apagado">Formulario disponible pronto</span>
+      <div class="tarjeta-rsvp">
+        <img class="flor magnolia lenta al-frente" src="flores/magnolia.webp" alt="" width="900" height="836">
+        <img class="flor tulipan al-frente" src="flores/tulipan.webp" alt="" width="364" height="900">
+        <p class="etiqueta">Los esperamos</p>
+        <h2 class="titulo">Confirmar <em style="color:#F7DEDA">asistencia</em></h2>
+        <p class="sub">Les agradecemos avisarnos si nos acompañan, para preparar ese día con todo el cariño.</p>
+        <p style="margin:0 0 22px"><span class="nota">Fecha límite por confirmar</span></p>
+        <span class="boton apagado">Formulario disponible pronto</span>
+      </div>
     </div>
   </section>
 
@@ -390,10 +417,7 @@ a.boton:hover{background:var(--malva)}
     <div class="envoltura">
       <p class="gracias">¡Gracias por acompañarnos en este día tan especial para nosotros!</p>
       <p class="firma">Ana María y Daniel</p>
-    </div>
-    <div class="flores" aria-hidden="true">
-      <img src="flores.jpg" alt="" width="1414" height="906">
-      <img class="espejo" src="flores.jpg" alt="" width="1414" height="906">
+      <img class="bouquet" src="flores/bouquet.webp" alt="" width="747" height="1300" loading="lazy">
     </div>
   </section>
 </main>
