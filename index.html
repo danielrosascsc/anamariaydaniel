@@ -194,9 +194,9 @@ a.boton:hover{background:var(--malva)}
 .ruta i{width:18px;height:6px;display:inline-block;background:radial-gradient(circle,var(--malva) 1.2px,transparent 1.6px) 0 50%/6px 6px repeat-x}
 .regalos{--c:min(190px,calc((100vw - 72px)/2));display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto 30px}
 .deseos{display:grid;grid-template-columns:repeat(2,var(--c));gap:14px;text-align:left}
-.foto-regalos{margin:0;width:var(--c);aspect-ratio:420/1980;box-shadow:0 14px 30px -18px rgba(74,68,40,.55)}
+.foto-regalos{margin:0;width:var(--p,230px);aspect-ratio:420/1980;box-shadow:0 14px 30px -18px rgba(74,68,40,.55)}
 .foto-regalos img{width:100%;height:100%;object-fit:cover;display:block}
-@media (min-width:760px){.regalos{--c:190px;flex-direction:row;align-items:stretch;justify-content:center}.deseos{grid-auto-rows:1fr}.foto-regalos{flex:none;align-self:flex-start}}
+@media (min-width:760px){.regalos{--c:165px;--p:235px;flex-direction:row;align-items:stretch;justify-content:center}.deseos{grid-auto-rows:1fr}.foto-regalos{flex:none;align-self:flex-start}}
 .deseo{background:var(--papel);padding:20px 16px 18px;display:flex;flex-direction:column;gap:6px;position:relative;border-radius:28px 20px 32px 18px / 20px 30px 18px 28px}
 .deseo:nth-of-type(3n+2){border-radius:20px 34px 18px 30px / 30px 18px 32px 20px}
 .deseo:nth-of-type(3n){border-radius:32px 18px 26px 30px / 18px 28px 22px 34px}
