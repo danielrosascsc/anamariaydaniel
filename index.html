@@ -168,14 +168,11 @@ a.boton:hover{background:var(--malva)}
 @media (max-width:380px){.circulo{width:50px;height:50px}.circulo svg{width:24px;height:24px}}
 
 /* Historia: fotos con formas orgánicas */
-.galeria{columns:2;column-gap:14px;margin:0 0 30px}
-@media (min-width:560px){.galeria{columns:3}}
-.galeria button{display:block;width:100%;padding:0;margin:0 0 14px;border:0;background:var(--lino);overflow:hidden;cursor:zoom-in;break-inside:avoid}
-.galeria button:nth-child(4n+1){border-radius:46% 54% 40% 60% / 30% 34% 66% 70%}
-.galeria button:nth-child(4n+2){border-radius:18px 46px 22px 40px;rotate:1.4deg}
-.galeria button:nth-child(4n+3){border-radius:38% 62% 56% 44% / 46% 40% 60% 54%}
-.galeria button:nth-child(4n+4){border-radius:999px 999px 26px 26px;rotate:-1.2deg}
-.galeria img{width:100%;height:auto;transition:transform .6s ease}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(24,1fr);grid-auto-flow:column;gap:clamp(6px,1.8vw,12px);aspect-ratio:3/4.6;margin:0 0 30px}
+.galeria button{display:block;width:100%;height:100%;padding:0;border:0;background:var(--lino);overflow:hidden;cursor:zoom-in;border-radius:clamp(10px,2.4vw,16px);grid-row:span 6}
+.galeria button:nth-child(1){grid-row:span 5}.galeria button:nth-child(2){grid-row:span 4}.galeria button:nth-child(3){grid-row:span 8}.galeria button:nth-child(4){grid-row:span 7}
+.galeria button:nth-child(5){grid-row:span 8}.galeria button:nth-child(6){grid-row:span 5}.galeria button:nth-child(8){grid-row:span 5}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .galeria button:hover img{transform:scale(1.04)}
 .visor{position:fixed;inset:0;z-index:40;background:rgba(40,38,22,.93);display:flex;align-items:center;justify-content:center;padding:56px 14px 20px}
 .visor[hidden]{display:none}
@@ -330,15 +327,15 @@ a.boton:hover{background:var(--malva)}
       <h2 class="titulo">Nuestra <em>historia</em></h2>
       <p class="sub">Cómo nos conocimos y todo lo que nos trajo hasta aquí.</p>
       <div class="galeria" id="galeria">
-        <button type="button" aria-label="Ampliar foto"><img src="foto-03.jpg" alt="Ana María y Daniel" width="800" height="1421" loading="lazy"></button>
         <button type="button" aria-label="Ampliar foto"><img src="foto-06.jpg" alt="Ana María y Daniel" width="800" height="1067" loading="lazy"></button>
-        <button type="button" aria-label="Ampliar foto"><img src="foto-04.jpg" alt="Anillo de compromiso en la mano de Ana María, con el desierto de fondo" width="800" height="1067" loading="lazy"></button>
-        <button type="button" aria-label="Ampliar foto"><img src="foto-01.jpg" alt="Ana María y Daniel" width="800" height="1067" loading="lazy"></button>
         <button type="button" aria-label="Ampliar foto"><img src="foto-12.jpg" alt="Ana María y Daniel" width="800" height="600" loading="lazy"></button>
+        <button type="button" aria-label="Ampliar foto"><img src="foto-03.jpg" alt="Ana María y Daniel" width="800" height="1421" loading="lazy"></button>
+        <button type="button" aria-label="Ampliar foto"><img src="foto-01.jpg" alt="Ana María y Daniel" width="800" height="1067" loading="lazy"></button>
         <button type="button" aria-label="Ampliar foto"><img src="foto-02.jpg" alt="Ana María y Daniel" width="800" height="1421" loading="lazy"></button>
+        <button type="button" aria-label="Ampliar foto"><img src="foto-04.jpg" alt="Anillo de compromiso en la mano de Ana María, con el desierto de fondo" width="800" height="1067" loading="lazy"></button>
         <button type="button" aria-label="Ampliar foto"><img src="foto-07.jpg" alt="Ana María y Daniel" width="800" height="1067" loading="lazy"></button>
-        <button type="button" aria-label="Ampliar foto"><img src="foto-05.jpg" alt="Ana María y Daniel" width="800" height="1421" loading="lazy"></button>
         <button type="button" aria-label="Ampliar foto"><img src="foto-09.jpg" alt="Ana María y Daniel" width="800" height="1067" loading="lazy"></button>
+        <button type="button" aria-label="Ampliar foto"><img src="foto-05.jpg" alt="Ana María y Daniel" width="800" height="1421" loading="lazy"></button>
         <button type="button" aria-label="Ampliar foto"><img src="foto-10.jpg" alt="Ana María y Daniel" width="800" height="1067" loading="lazy"></button>
         <button type="button" aria-label="Ampliar foto"><img src="foto-08.jpg" alt="Ana María y Daniel" width="800" height="1067" loading="lazy"></button>
         <button type="button" aria-label="Ampliar foto"><img src="foto-11.jpg" alt="Ana María y Daniel" width="800" height="1067" loading="lazy"></button>
