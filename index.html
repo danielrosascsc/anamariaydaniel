@@ -204,14 +204,6 @@ a.boton:hover{background:var(--malva)}
 .deseo.destacado{background:var(--bosque);color:var(--papel)}
 .deseo.destacado p{color:rgba(248,245,236,.8)}
 .deseo.destacado .num,.deseo.destacado .pais{color:#F7DEDA}
-.foto-deseo{margin:0;position:relative}
-.foto-deseo img{width:100%;height:100%;object-fit:cover;display:block}
-.foto-deseo.arco{grid-row:span 2;border-radius:46% 54% 40% 60% / 30% 34% 66% 70%;overflow:hidden}
-.foto-deseo.polaroid{grid-column:span 2;background:#fff;padding:10px 10px 36px;border-radius:4px;rotate:-2.2deg;box-shadow:0 14px 30px -16px rgba(74,68,40,.5);margin:8px 6px}
-.foto-deseo.polaroid img{aspect-ratio:4/3;height:auto}
-.foto-deseo.polaroid figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--display);font-style:italic;color:var(--tinta-suave)}
-.foto-deseo.piedra{aspect-ratio:1;border-radius:var(--piedra-2);overflow:hidden;align-self:center}
-@media (min-width:640px){.foto-deseo.polaroid{grid-column:span 1;grid-row:span 2;rotate:2deg}.foto-deseo.polaroid img{aspect-ratio:3/4}}
 
 /* Preguntas */
 .preguntas{text-align:left;max-width:520px;margin:0 auto}
@@ -389,25 +381,21 @@ a.boton:hover{background:var(--malva)}
     <div class="envoltura">
       <p class="etiqueta">Regalos</p>
       <h2 class="titulo">Lista de <em>deseos</em></h2>
-      <p class="sub">Su presencia es nuestro mejor regalo. Si quieren tener un detalle con nosotros, pueden ayudarnos a vivir nuestra luna de miel en Tailandia y Filipinas.</p>
-      <p class="ruta" aria-label="Ruta del viaje"><b>Barcelona</b><i></i>Bangkok<i></i>Chiang Mai<i></i>Krabi<i></i>Palawan<i></i><b>Coron</b></p>
+      <p class="sub">Su presencia es nuestro mejor regalo. Si quieren tener un detalle con nosotros, pueden ayudarnos a vivir nuestra luna de miel en Bali.</p>
+      <p class="ruta" aria-label="Ruta del viaje"><b>Barcelona</b><i></i>Ubud<i></i>Nusa Penida<i></i>Uluwatu<i></i><b>Seminyak</b></p>
       <div class="deseos">
-        <article class="deseo destacado"><span class="num">01</span><span class="pais">Tailandia</span><h3>Vuelos Barcelona – Bangkok</h3><p>El primer paso de la aventura: cruzar medio mundo juntos.</p></article>
-        <figure class="foto-deseo arco" aria-hidden="true"><img src="foto-08.jpg" alt="" width="800" height="1067" loading="lazy"></figure>
-        <article class="deseo"><span class="num">02</span><span class="pais">Tailandia</span><h3>Templos y canales de Bangkok</h3><p>Wat Arun, el Gran Palacio y un paseo en barca por los canales.</p></article>
-        <article class="deseo"><span class="num">03</span><span class="pais">Tailandia</span><h3>Comida callejera en Bangkok</h3><p>Un recorrido nocturno probando de todo en los mercados.</p></article>
-        <article class="deseo"><span class="num">04</span><span class="pais">Tailandia</span><h3>Curso de cocina tailandesa</h3><p>Aprender a hacer pad thai y curry verde en Chiang Mai.</p></article>
-        <article class="deseo"><span class="num">05</span><span class="pais">Tailandia</span><h3>Santuario ético de elefantes</h3><p>Un día cuidando y bañando elefantes rescatados.</p></article>
-        <figure class="foto-deseo polaroid" aria-hidden="true"><img src="foto-12.jpg" alt="" width="800" height="600" loading="lazy"><figcaption>Nuestros viajes</figcaption></figure>
-        <article class="deseo"><span class="num">06</span><span class="pais">Tailandia</span><h3>Masaje tailandés para dos</h3><p>Una tarde de descanso después de tanto caminar.</p></article>
-        <article class="deseo"><span class="num">07</span><span class="pais">Tailandia</span><h3>Islas de Krabi en long-tail</h3><p>Bahías turquesa y playas escondidas en barca tradicional.</p></article>
-        <article class="deseo destacado"><span class="num">08</span><span class="pais">Filipinas</span><h3>Vuelo Tailandia – Filipinas</h3><p>De Bangkok a Palawan para la segunda parte del viaje.</p></article>
-        <article class="deseo"><span class="num">09</span><span class="pais">Filipinas</span><h3>Island hopping en El Nido</h3><p>Lagunas, acantilados y playas de arena blanca.</p></article>
-        <figure class="foto-deseo piedra" aria-hidden="true"><img src="foto-04.jpg" alt="" width="800" height="1067" loading="lazy"></figure>
-        <article class="deseo"><span class="num">10</span><span class="pais">Filipinas</span><h3>Snorkel en Coron</h3><p>Arrecifes, lagos de agua cristalina y barcos hundidos.</p></article>
-        <article class="deseo"><span class="num">11</span><span class="pais">Filipinas</span><h3>Cena frente al mar</h3><p>Una cena romántica al atardecer para celebrar.</p></article>
-        <figure class="foto-deseo arco" aria-hidden="true"><img src="foto-11.jpg" alt="" width="800" height="1067" loading="lazy"></figure>
-        <article class="deseo"><span class="num">12</span><span class="pais">Filipinas</span><h3>Noche en villa sobre la playa</h3><p>Despertar con el sonido del mar.</p></article>
+        <article class="deseo destacado"><span class="num">01</span><span class="pais">Viaje</span><h3>Vuelos Barcelona – Bali</h3><p>El primer paso de la aventura: cruzar medio mundo juntos.</p></article>
+        <article class="deseo"><span class="num">02</span><span class="pais">Ubud</span><h3>Terrazas de arroz de Tegallalang</h3><p>Caminar entre los arrozales verdes a primera hora.</p></article>
+        <article class="deseo"><span class="num">03</span><span class="pais">Ubud</span><h3>Bosque de los monos y Tirta Empul</h3><p>El santuario de los monos y el templo de agua sagrada.</p></article>
+        <article class="deseo"><span class="num">04</span><span class="pais">Ubud</span><h3>Clase de cocina balinesa</h3><p>Visitar el mercado local y aprender a hacer nasi goreng y satay.</p></article>
+        <article class="deseo"><span class="num">05</span><span class="pais">Ubud</span><h3>Masaje balinés para dos</h3><p>Una tarde de descanso en un spa en medio de la selva.</p></article>
+        <article class="deseo"><span class="num">06</span><span class="pais">Ubud</span><h3>Amanecer en el monte Batur</h3><p>Subir el volcán de madrugada y desayunar viendo salir el sol.</p></article>
+        <article class="deseo destacado"><span class="num">07</span><span class="pais">Nusa Penida</span><h3>Excursión a Nusa Penida</h3><p>Kelingking Beach, acantilados y aguas turquesa.</p></article>
+        <article class="deseo"><span class="num">08</span><span class="pais">Nusa Penida</span><h3>Snorkel con mantarrayas</h3><p>Nadar junto a las mantas en Manta Point.</p></article>
+        <article class="deseo"><span class="num">09</span><span class="pais">Uluwatu</span><h3>Templo de Uluwatu y danza Kecak</h3><p>El atardecer sobre los acantilados con la danza tradicional.</p></article>
+        <article class="deseo"><span class="num">10</span><span class="pais">Uluwatu</span><h3>Clase de surf</h3><p>Nuestras primeras olas juntos en las playas del sur.</p></article>
+        <article class="deseo"><span class="num">11</span><span class="pais">Uluwatu</span><h3>Cena en la playa de Jimbaran</h3><p>Mariscos a la parrilla con los pies en la arena al atardecer.</p></article>
+        <article class="deseo"><span class="num">12</span><span class="pais">Seminyak</span><h3>Noche en villa con piscina</h3><p>Una villa privada para cerrar el viaje.</p></article>
       </div>
       <span class="nota">Datos para hacer su aporte, por definir</span>
     </div>
