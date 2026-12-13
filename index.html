@@ -127,11 +127,11 @@ a.boton:hover{background:var(--malva)}
 .lugar-portada{margin:2px 0 0;color:var(--tinta-suave);font-style:italic}
 @media (min-width:900px){
   .portada{padding:20px 0 28px}
-  .portada .envoltura{max-width:1240px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(30px,4vw,70px);align-items:center;padding-left:clamp(200px,19vw,300px);padding-right:clamp(70px,8vw,140px)}
+  .portada .envoltura{max-width:1240px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(30px,4vw,70px);align-items:center;padding-left:clamp(150px,14vw,260px);padding-right:clamp(80px,9vw,150px)}
   .nombres{grid-column:1;grid-row:2;font-size:clamp(4rem,5.8vw,6.2rem)}
   .fecha-portada{grid-column:1;grid-row:3;margin-top:26px}
   .lugar-portada{grid-column:1;grid-row:4;align-self:start;font-size:1.2rem}
-  .marco{grid-column:2;grid-row:1 / 5;width:min(560px,calc((100svh - var(--barra) - 60px) * .75));margin:0}
+  .marco{grid-column:2;grid-row:1 / 5;width:min(560px,calc((100svh - var(--barra) - 60px) * .75),36vw);margin:0}
   .portada .flor{--largo:clamp(120px,17vw,250px)}
   .portada .flor.bouquet{--y:106%;--largo:min(48svh,26vw,420px)}
   .portada .flor:nth-of-type(2){--y:22% !important;--largo:clamp(160px,15vw,240px) !important}
@@ -192,11 +192,11 @@ a.boton:hover{background:var(--malva)}
 .ruta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:0 auto 34px;max-width:520px;font-family:var(--display);font-style:italic;font-size:1.1rem;color:var(--tinta-suave)}
 .ruta b{font-style:normal;font-weight:500;color:var(--tinta)}
 .ruta i{width:18px;height:6px;display:inline-block;background:radial-gradient(circle,var(--malva) 1.2px,transparent 1.6px) 0 50%/6px 6px repeat-x}
-.regalos{display:flex;flex-direction:column;align-items:center;gap:22px;margin:0 auto 30px}
-.deseos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left;width:100%;max-width:520px}
-.foto-regalos{margin:0;height:520px;aspect-ratio:420/1980;flex:none;box-shadow:0 14px 30px -18px rgba(74,68,40,.55)}
+.regalos{--c:min(190px,calc((100vw - 72px)/2));display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 auto 30px}
+.deseos{display:grid;grid-template-columns:repeat(2,var(--c));gap:14px;text-align:left}
+.foto-regalos{margin:0;width:var(--c);aspect-ratio:420/1980;box-shadow:0 14px 30px -18px rgba(74,68,40,.55)}
 .foto-regalos img{width:100%;height:100%;object-fit:cover;display:block}
-@media (min-width:760px){.regalos{flex-direction:row;align-items:stretch;justify-content:center;gap:clamp(24px,3vw,40px)}.deseos{width:460px;grid-auto-rows:1fr}.foto-regalos{height:740px}}
+@media (min-width:760px){.regalos{--c:190px;flex-direction:row;align-items:stretch;justify-content:center}.deseos{grid-auto-rows:1fr}.foto-regalos{flex:none;align-self:flex-start}}
 .deseo{background:var(--papel);padding:20px 16px 18px;display:flex;flex-direction:column;gap:6px;position:relative;border-radius:28px 20px 32px 18px / 20px 30px 18px 28px}
 .deseo:nth-of-type(3n+2){border-radius:20px 34px 18px 30px / 30px 18px 32px 20px}
 .deseo:nth-of-type(3n){border-radius:32px 18px 26px 30px / 18px 28px 22px 34px}
@@ -226,7 +226,7 @@ a.boton:hover{background:var(--malva)}
 
 /* Cierre */
 .cierre{padding-bottom:clamp(60px,12vw,96px)}
-.cierre .gracias{color:var(--tinta-suave);font-style:italic;margin:0 auto;max-width:38ch}
+.cierre .gracias{color:var(--tinta-suave);font-style:italic;font-size:clamp(1.35rem,5.4vw,1.75rem);line-height:1.4;margin:0 auto;max-width:30ch}
 .cierre .firma{font-family:var(--nombres);font-size:clamp(2rem,8.6vw,3.2rem);line-height:1.3;margin:clamp(34px,6vw,48px) 0 0;padding:0 .35em;text-wrap:balance}
 
 @media (prefers-reduced-motion:reduce){
@@ -415,11 +415,9 @@ a.boton:hover{background:var(--malva)}
         <details><summary>¿Cuándo debo confirmar mi asistencia?</summary><p>Por favor confirmen su asistencia en la sección <a href="#asistencia">Confirmar asistencia</a> <strong>antes del 31 de marzo de 2027</strong>. Les agradecemos confirmar tan pronto como tengan definidos sus planes.</p></details>
         <details><summary>¿Puedo llevar acompañante?</summary><p>En su invitación podrán ver quiénes están incluidos en ella. Si tienen acompañante, aparecerá también al momento de confirmar su asistencia.</p></details>
         <details><summary>¿A qué hora comienza la ceremonia?</summary><p>La ceremonia religiosa comenzará puntualmente a las 3:30 p.&nbsp;m. el sábado 4 de septiembre de 2027, en la Iglesia del Club Campestre El Rancho. Les sugerimos llegar a las 3:00 p.&nbsp;m. para tener tiempo de entrar y tomar asiento.</p></details>
-        <details><summary>¿Cómo estará el clima en Bogotá?</summary><p>A comienzos de septiembre, los días en Bogotá suelen ser frescos, con temperaturas máximas cercanas a los 18&nbsp;°C (64&nbsp;°F). Por las noches hace frío, con temperaturas cercanas a los 8&nbsp;°C (46&nbsp;°F), y es común que llueva en la tarde. Les recomendamos traer un abrigo ligero o un chal.</p></details>
-        <details><summary>¿Pueden asistir niños?</summary><p>Por definir.</p></details>
+        <details><summary>¿Cómo estará el clima en Bogotá?</summary><p>A comienzos de septiembre, los días en Bogotá suelen ser frescos, con temperaturas máximas cercanas a los 18&nbsp;°C. Por las noches hace frío, con temperaturas cercanas a los 8&nbsp;°C, y es común que llueva en la tarde. Les recomendamos traer un abrigo ligero o un chal.</p></details>
         <details><summary>¿Hay parqueadero en el club?</summary><p>Sí, el club cuenta con estacionamiento gratuito para los invitados.</p></details>
-        <details><summary>¿Habrá transporte para los invitados?</summary><p>Por definir.</p></details>
-        <details><summary>¿Dónde recomendamos hospedarse?</summary><p>Para quienes vienen de fuera de Bogotá, recomendamos hospedarse en el norte de la ciudad, cerca del club, en las zonas del Parque de la 93 o de Usaquén. Ambas tienen muchos restaurantes y cafés, y son ideales para pasear. Algunas opciones por la 93 son NH Bogotá Urban 93, BH Parque 93 y Best Western Plus 93 Park. En Usaquén hay varios hoteles boutique cerca del parque principal.</p></details>
+        <details><summary>¿Dónde recomendamos hospedarse?</summary><p>Para quienes vienen de fuera de Bogotá, recomendamos hospedarse en el norte de la ciudad, en las zonas del Parque de la 93 o de Usaquén. Ambas tienen muchos restaurantes y cafés, y son ideales para pasear. Algunas opciones por la 93 son <a href="https://www.nh-hotels.com/es/hotel/nh-bogota-urban-93-royal" target="_blank" rel="noopener">NH Bogotá Urban 93</a>, <a href="https://www.booking.com/hotel/co/bh-parque-93.html" target="_blank" rel="noopener">BH Parque 93</a> y <a href="https://www.bestwestern.com/es_ES/book/hotels-in-bogota/best-western-plus-93-park-hotel/propertyCode.76420.html" target="_blank" rel="noopener">Best Western Plus 93 Park</a>. En Usaquén recomendamos <a href="https://www.marriott.com/es/hotels/bogwh-w-bogota/overview/" target="_blank" rel="noopener">W Bogotá</a> y <a href="https://www.nh-hotels.com/es/hotel/nh-collection-bogota-hacienda-royal" target="_blank" rel="noopener">NH Collection Bogotá Hacienda Royal</a>.</p></details>
       </div>
     </div>
   </section>
