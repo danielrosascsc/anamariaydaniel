@@ -74,7 +74,15 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
 .adorno.hoja-esquina{z-index:3;width:88%;right:-74%;bottom:-44%;transform:rotate(-24deg);transform-origin:60% 100%;animation-delay:-3s}
 .adorno.orquidea-esquina{z-index:1;width:clamp(120px,20vw,300px);left:-3%;bottom:-8%;transform-origin:20% 100%}
 .adorno.campanas-esquina{z-index:2;width:clamp(80px,12vw,180px);left:clamp(50px,7vw,130px);bottom:6%;transform-origin:0 100%;animation-duration:12s;animation-delay:-5s}
-@media (max-width:899px){.adorno.malva,.adorno.orquidea-esquina,.adorno.campanas-esquina,.adorno.hoja-esquina{display:none}.adorno.magnolia-esquina{width:40%;right:-14%;bottom:-4%}}
+.adorno.orquidea-movil,.adorno.campanas-movil{display:none}
+@media (max-width:899px){
+  .adorno.orquidea-esquina,.adorno.campanas-esquina{display:none}
+  .adorno.orquidea-movil{display:block;z-index:2;width:36%;left:-17%;bottom:-6%;transform-origin:20% 100%}
+  .adorno.campanas-movil{display:block;z-index:2;width:22%;left:6%;bottom:-3%;transform-origin:0 100%;animation-duration:12s;animation-delay:-5s}
+  .adorno.malva{width:30%;left:-15%;top:3%}
+  .adorno.magnolia-esquina{width:42%;right:-17%;bottom:30%}
+  .adorno.hoja-esquina{width:46%;right:-24%;bottom:-6%;transform:rotate(-24deg)}
+}
 
 /* Ondas entre secciones */
 .ola{display:block;width:100%;height:clamp(34px,7vw,70px);margin-top:-1px}
@@ -285,6 +293,8 @@ a.boton:hover{background:var(--malva)}
         <img class="adorno malva" src="flores/malva.webp" alt="" aria-hidden="true">
         <img class="adorno hoja-esquina" src="flores/hoja-grande.webp" alt="" aria-hidden="true">
         <img class="adorno magnolia-esquina" src="flores/magnolia-espejo.webp" alt="" aria-hidden="true">
+        <img class="adorno orquidea-movil" src="flores/orquidea.webp" alt="" aria-hidden="true">
+        <img class="adorno campanas-movil" src="flores/campanas.webp" alt="" aria-hidden="true">
         <div class="foto"><img src="portada.jpg" alt="Ana María y Daniel al atardecer en el desierto, junto a un dromedario" width="1100" height="1467"></div>
       </div>
       <p class="fecha-portada">04 · 09 · 2027</p>
