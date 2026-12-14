@@ -69,11 +69,11 @@ h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
 /* Flores de la portada */
 .marco{isolation:isolate}
 .adorno{position:absolute;pointer-events:none;height:auto;animation:brisa 10s ease-in-out infinite alternate}
-.adorno.malva{z-index:-1;width:36%;left:-19%;top:6%;transform:rotate(-14deg);transform-origin:50% 100%}
-.adorno.magnolia-esquina{z-index:2;width:50%;right:-40%;bottom:12%;transform-origin:100% 100%;animation-duration:13s}
-.adorno.hoja-esquina{z-index:2;width:60%;right:-42%;bottom:-14%;transform:rotate(-8deg);transform-origin:100% 100%;animation-delay:-3s}
-.adorno.orquidea-esquina{z-index:1;width:clamp(110px,17vw,250px);left:-2%;bottom:-6%;transform-origin:20% 100%}
-.adorno.campanas-esquina{z-index:1;width:clamp(90px,12vw,190px);left:clamp(70px,11vw,190px);bottom:2%;transform-origin:0 100%;animation-duration:12s;animation-delay:-5s}
+.adorno.malva{z-index:-1;width:44%;left:-24%;top:2%;transform:rotate(-12deg);transform-origin:50% 100%}
+.adorno.magnolia-esquina{z-index:2;width:72%;right:-50%;bottom:14%;transform-origin:100% 100%;animation-duration:13s}
+.adorno.hoja-esquina{z-index:3;width:88%;right:-74%;bottom:-44%;transform:rotate(-24deg);transform-origin:60% 100%;animation-delay:-3s}
+.adorno.orquidea-esquina{z-index:1;width:clamp(120px,20vw,300px);left:-3%;bottom:-8%;transform-origin:20% 100%}
+.adorno.campanas-esquina{z-index:2;width:clamp(80px,12vw,180px);left:clamp(50px,7vw,130px);bottom:6%;transform-origin:0 100%;animation-duration:12s;animation-delay:-5s}
 @media (max-width:899px){.adorno.malva,.adorno.orquidea-esquina,.adorno.campanas-esquina,.adorno.hoja-esquina{display:none}.adorno.magnolia-esquina{width:40%;right:-14%;bottom:-4%}}
 
 /* Ondas entre secciones */
@@ -143,7 +143,7 @@ a.boton:hover{background:var(--malva)}
 .lugar-portada{margin:2px 0 0;color:var(--tinta-suave);font-style:italic}
 @media (min-width:900px){
   .portada{padding:20px 0 28px}
-  .portada .envoltura{max-width:1240px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(90px,9vw,170px);align-items:center;padding-left:clamp(60px,7vw,150px);padding-right:clamp(80px,9vw,150px)}
+  .portada .envoltura{max-width:1240px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(90px,9vw,170px);align-items:center;padding-left:clamp(80px,12.5vw,220px);padding-right:clamp(80px,9vw,150px)}
   .nombres{grid-column:1;grid-row:2;font-size:clamp(4rem,5.8vw,6.2rem)}
   .fecha-portada{grid-column:1;grid-row:3;margin-top:26px}
   .lugar-portada{grid-column:1;grid-row:4;align-self:start;font-size:1.2rem}
@@ -283,7 +283,7 @@ a.boton:hover{background:var(--malva)}
       <h1 class="nombres"><span>Ana María</span><span><span class="y">&amp;</span> Daniel</span></h1>
       <div class="marco">
         <img class="adorno malva" src="flores/malva.webp" alt="" aria-hidden="true">
-        <img class="adorno hoja-esquina" src="flores/hoja-grande-espejo.webp" alt="" aria-hidden="true">
+        <img class="adorno hoja-esquina" src="flores/hoja-grande.webp" alt="" aria-hidden="true">
         <img class="adorno magnolia-esquina" src="flores/magnolia-espejo.webp" alt="" aria-hidden="true">
         <div class="foto"><img src="portada.jpg" alt="Ana María y Daniel al atardecer en el desierto, junto a un dromedario" width="1100" height="1467"></div>
       </div>
